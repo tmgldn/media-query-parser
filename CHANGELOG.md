@@ -5,6 +5,30 @@
 ### Feature updates
 
 - feat: cjs build supports node >= 11 via at ponyfill
+- feat: vibe attempt at spec update
+
+### Fixes and internal changes
+
+- chore: clean up formatting for release
+- chore: bump version to 3.1.0
+- docs: pin typedoc source links to main
+- docs: update typedoc gen
+- docs: add licence comment
+- docs: update docs to reflect min version 11.0.0
+- chore: cleaned up lint warnings, update playground
+- docs: clean up docs
+- build: move to lib-easy as lib dev toolchain
+- fix: fixed gen enclosed never closing, incr covrg
+- docs: remove verbose ai comments
+- docs: updated readme with link to media-query-solver
+- fix: better order of keys on Query
+- docs: fix playground package embedding
+
+## v3.1.2
+
+### Feature updates
+
+- feat: cjs build supports node >= 11 via at ponyfill
 
 - add standalone at() ponyfill to utils (no Array.prototype patching) and
   convert all src call sites; ast.ts local helper now delegates to it
