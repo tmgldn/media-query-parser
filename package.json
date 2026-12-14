@@ -24,10 +24,10 @@
   },
   "types": "./dist/index.d.ts",
   "sideEffects": false,
-  "homepage": "https://github.com/tbjgolden/media-query-parser",
+  "homepage": "https://github.com/tmgldn/media-query-parser",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/tbjgolden/media-query-parser.git"
+    "url": "git+https://github.com/tmgldn/media-query-parser.git"
   },
   "author": {
     "name": "Tom Golden",

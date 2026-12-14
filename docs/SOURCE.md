@@ -15,8 +15,9 @@ XZX_BADGE_LICENCE_ZXZ XZX_BADGE_COVERAGE_ZXZ
 - **Well tested** - every line and branch
 - **TypeScript friendly**
 
-[![demo](demo.png)](https://tbjgolden.github.io/media-query-parser/playground/)
-[Try it!](https://tbjgolden.github.io/media-query-parser/playground/)
+[![demo](demo.png)](https://tmgldn.github.io/media-query-parser/playground/)
+
+[Try it!](https://tmgldn.github.io/media-query-parser/playground/)
 
 ## Why?
 
@@ -29,25 +30,24 @@ is specific to postcss and doesn't parse newer syntax like range expressions (i.
 This package is a spec-compliant media query parser that can be used in Node/Deno/etc, or on the
 client that precisely matches the spec right down to the quirks.
 
-These are media queries that this library can parse:
+Examples of awkward media queries that this library can parse:
 
 ```css
 @media (768px <= width < 1200px);
-@media only print and (color);
-@media not (not (not (((hover) or ((not (color)))))));
+@media only print and (monochrome);
+@media not (not (not (((hover) or ((not (monochrome)))))));
 @media (🐈: 😸 /* if cat happy */) {
   /* this query has valid syntax, but isn't a current browser feature 😿 (yet) */
   /* see "Libraries that use this" at the bottom of this README */
 }
 ```
 
-These are unparseable media queries that this library can detect:
+These are examples of broken media queries that this library can detect:
 
 ```css
 @media (color) or (hover); /* or cannot be at top level */
 @media not((color)); /* whitespace must follow `not` */
 @media (768px < = width < 1200px); /* cannot have a space between `<` and `=` */
-@media layer; /* `layer` is reserved by cascade layers, so is invalid as a media type */
 ```
 
 ## Example
@@ -96,13 +96,13 @@ Can also be imported via `require("media-query-parser")`.
 npm add XZX_PACKAGE_NAME_ZXZ
 ```
 
-### [**v3 (Current) Docs**](https://tbjgolden.github.io/media-query-parser/)
+### [**v3 (Current) Docs**](https://tmgldn.github.io/media-query-parser/)
 
-###### [_v2 API docs_](https://github.com/tbjgolden/media-query-parser/tree/v2.0.2/docs/api#functions)
+###### [_v2 API docs_](https://github.com/tmgldn/media-query-parser/tree/v2.0.2/docs/api#functions)
 
 ## Libraries that use this
 
-- [`media-query-solver`](https://github.com/tbjgolden/media-query-solver) - Solve media queries (and
+- [`media-query-solver`](https://github.com/tmgldn/media-query-solver) - Solve media queries (and
   detect useless ones!)
 
 ## Node versions

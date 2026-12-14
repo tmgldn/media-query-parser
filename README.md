@@ -17,8 +17,9 @@
 - **Well tested** - every line and branch
 - **TypeScript friendly**
 
-[![demo](demo.png)](https://tbjgolden.github.io/media-query-parser/playground/)
-[Try it!](https://tbjgolden.github.io/media-query-parser/playground/)
+[![demo](demo.png)](https://tmgldn.github.io/media-query-parser/playground/)
+
+[Try it!](https://tmgldn.github.io/media-query-parser/playground/)
 
 ## Why?
 
@@ -98,13 +99,13 @@ Can also be imported via `require("media-query-parser")`.
 npm add media-query-parser
 ```
 
-### [**v3 (Current) Docs**](https://tbjgolden.github.io/media-query-parser/)
+### [**v3 (Current) Docs**](https://tmgldn.github.io/media-query-parser/)
 
-###### [_v2 API docs_](https://github.com/tbjgolden/media-query-parser/tree/v2.0.2/docs/api#functions)
+###### [_v2 API docs_](https://github.com/tmgldn/media-query-parser/tree/v2.0.2/docs/api#functions)
 
 ## Libraries that use this
 
-- [`media-query-solver`](https://github.com/tbjgolden/media-query-solver) - Solve media queries (and
+- [`media-query-solver`](https://github.com/tmgldn/media-query-solver) - Solve media queries (and
   detect useless ones!)
 
 ## Node versions
