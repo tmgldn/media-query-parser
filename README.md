@@ -2,8 +2,8 @@
 
 # media-query-parser
 
-![npm: v3.0.2](docs/badges/badge.npm.svg) ![types: typescript](docs/badges/badge.types.svg) ![dependencies: 0](docs/badges/badge.dependencies.svg) ![size: 21.3 kB](docs/badges/badge.size.svg)
-![licence: MIT](docs/badges/badge.licence.svg) ![coverage: 100%](docs/badges/badge.coverage.svg)
+![npm: v3.1.2](docs/badges/badge.npm.svg) ![types: typescript](docs/badges/badge.types.svg) ![dependencies: 0](docs/badges/badge.dependencies.svg) ![size: 22.7kB](docs/badges/badge.size.svg)
+![licence: CC BY 4.0](docs/badges/badge.licence.svg) ![coverage: 100%](docs/badges/badge.coverage.svg)
 
 `media-query-parser` ...
 
@@ -32,25 +32,24 @@ is specific to postcss and doesn't parse newer syntax like range expressions (i.
 This package is a spec-compliant media query parser that can be used in Node/Deno/etc, or on the
 client that precisely matches the spec right down to the quirks.
 
-These are media queries that this library can parse:
+Examples of awkward media queries that this library can parse:
 
 ```css
 @media (768px <= width < 1200px);
-@media only print and (color);
-@media not (not (not (((hover) or ((not (color)))))));
+@media only print and (monochrome);
+@media not (not (not (((hover) or ((not (monochrome)))))));
 @media (🐈: 😸 /* if cat happy */) {
   /* this query has valid syntax, but isn't a current browser feature 😿 (yet) */
   /* see "Libraries that use this" at the bottom of this README */
 }
 ```
 
-These are unparseable media queries that this library can detect:
+These are examples of broken media queries that this library can detect:
 
 ```css
 @media (color) or (hover); /* or cannot be at top level */
 @media not((color)); /* whitespace must follow `not` */
 @media (768px < = width < 1200px); /* cannot have a space between `<` and `=` */
-@media layer; /* `layer` is reserved by cascade layers, so is invalid as a media type */
 ```
 
 ## Example
