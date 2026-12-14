@@ -22,8 +22,13 @@ test("matchQueryList", async () => {
   expectInvalid(`screen and ((color) not (hover))`);
   expectValid(`only tty`);
   expectValid(`not tty`);
-  expectValid(`not`);
+  expectInvalid(`not`);
   expectValid(`not mediatype`);
+  expectInvalid(`not layer`);
+  expectInvalid(`only layer`);
+  expectInvalid(`layer`);
+  expectInvalid(`layer and (min-width: 100px)`);
+  expectValid(`(layer)`);
   expectInvalid(`not print or (hover)`);
   expectInvalid(`print or`);
   expectInvalid(`not print and`);
@@ -92,4 +97,22 @@ test("matchQuery", async () => {
   expectAll(`not ((color) and (hover) and (min-width: 1px))`, [true]);
   expectAll(`not (hover)`, [true]);
   expectAll(`not ((hover) or (color))`, [true]);
+});
+
+test("reserved media type keywords", async () => {
+  // https://www.w3.org/TR/2026/WD-mediaqueries-5-20260219/#changes-since-2021-12-12
+  // disallowed `layer` as a media type; the other keywords were already excluded from
+  // <media-type> in the 2021-12-18 Working Draft
+  expectAll(`layer`, [false]);
+  expectAll(`not layer`, [false]);
+  expectAll(`only layer`, [false]);
+  expectAll(`layer and (min-width: 100px)`, [false]);
+  expectAll(`screen, layer`, [true, false]);
+  expectAll(`not LAYER`, [false]);
+  expectAll(`AND`, [false]);
+  expectAll(`OR`, [false]);
+  // unknown types are still valid, and keywords are fine as feature names
+  expectValid(`vr`);
+  expectValid(`(layer)`);
+  expectValid(`(not: 10px)`);
 });

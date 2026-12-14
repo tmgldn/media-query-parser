@@ -455,6 +455,18 @@ export const matchConditionWithoutOr = (
   }
 };
 
+/**
+ * https://www.w3.org/TR/2026/WD-mediaqueries-5-20260219/#typedef-media-type
+ *
+ * "The <media-type> production does not include the keywords only, not, and, or, and layer."
+ *
+ * The exclusion of layer is new since the 2021-12-18 Working Draft; it would otherwise be
+ * ambiguous with the `@import url(…) layer;` syntax for cascade layers. (See [CSS-CASCADE-5].)
+ *
+ * Ident tokens are already lowercased by the lexer, so a plain comparison is enough.
+ */
+const RESERVED_MEDIA_TYPE_KEYWORDS = new Set(["only", "not", "and", "or", "layer"]);
+
 export const matchQuery = (ts: ParserToken[]): Match<QueryNode> => {
   const a = matchCondition(ts, 0);
   if (a) {
@@ -464,7 +476,7 @@ export const matchQuery = (ts: ParserToken[]): Match<QueryNode> => {
     if (b?._t === "ident") {
       if (b.value === "not" || b.value === "only") {
         const c = ts.at(1);
-        if (c?._t === "ident") {
+        if (c?._t === "ident" && !RESERVED_MEDIA_TYPE_KEYWORDS.has(c.value)) {
           const d = ts.at(2);
           if (d?._t === "ident" && d.value === "and") {
             const e = matchConditionWithoutOr(ts, 3);
@@ -486,17 +498,19 @@ export const matchQuery = (ts: ParserToken[]): Match<QueryNode> => {
         }
       }
 
-      const f = ts.at(1);
-      if (f?._t === "ident" && f.value === "and") {
-        const g = matchConditionWithoutOr(ts, 2);
-        if (g) {
-          return {
-            t: { _t: "query", condition: g.t, type: b.value, start: 0, end: ts[g.i - 1].end },
-            i: g.i,
-          };
+      if (!RESERVED_MEDIA_TYPE_KEYWORDS.has(b.value)) {
+        const f = ts.at(1);
+        if (f?._t === "ident" && f.value === "and") {
+          const g = matchConditionWithoutOr(ts, 2);
+          if (g) {
+            return {
+              t: { _t: "query", condition: g.t, type: b.value, start: 0, end: ts[g.i - 1].end },
+              i: g.i,
+            };
+          }
         }
+        return { t: { _t: "query", type: b.value, start: 0, end: b.end }, i: 1 };
       }
-      return { t: { _t: "query", type: b.value, start: 0, end: b.end }, i: 1 };
     }
   }
 };

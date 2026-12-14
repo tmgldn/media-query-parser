@@ -46,10 +46,15 @@ test("parseMediaQueryList", () => {
     "not all",
   );
   expect(s(parseMediaQueryList("not tty"))).toEqual("not tty");
+  expect(s(parseMediaQueryList("layer"))).toEqual("not all");
+  expect(s(parseMediaQueryList("not layer"))).toEqual("not all");
+  expect(s(parseMediaQueryList("screen, layer"))).toEqual("screen, not all");
   expect(s(parseMediaQueryList("(min-height: -100px)"))).toEqual("(min-height: -100px)");
 });
 
 test("parseMediaQuery", () => {
+  expect(s(parseMediaQuery("layer"))).toEqual(false);
+  expect(s(parseMediaQuery("only layer"))).toEqual(false);
   expect(s(parseMediaQuery("((monochrome) and (100px < width > 200px))"))).toEqual(false);
   expect(s(parseMediaQuery("( width < 10px )"))).toEqual("(width < 10px)");
   expect(s(parseMediaQuery("vr and (orientation: landscape)"))).toEqual(
