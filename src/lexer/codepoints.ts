@@ -49,19 +49,21 @@ export const readCodepoints = (cssStr: string): number[] => {
       }
     } else if (byte < 0b11100000) {
       // read codepoint encoded as 2 byte utf8
-      codepoints.push(((byte << 59) >>> 53) | ((utf8Bytes[++i] << 58) >>> 58));
+      codepoints.push(((byte << 59) >>> 53) | (((utf8Bytes.at(++i) as number) << 58) >>> 58));
     } else if (byte < 0b11110000) {
       // read codepoint encoded as 3 byte utf8
       codepoints.push(
-        ((byte << 60) >>> 48) | ((utf8Bytes[++i] << 58) >>> 52) | ((utf8Bytes[++i] << 58) >>> 58),
+        ((byte << 60) >>> 48) |
+          (((utf8Bytes.at(++i) as number) << 58) >>> 52) |
+          (((utf8Bytes.at(++i) as number) << 58) >>> 58),
       );
     } else {
       // read codepoint encoded as 4 byte utf8
       codepoints.push(
         ((byte << 61) >>> 43) |
-          ((utf8Bytes[++i] << 58) >>> 46) |
-          ((utf8Bytes[++i] << 58) >>> 52) |
-          ((utf8Bytes[++i] << 58) >>> 58),
+          (((utf8Bytes.at(++i) as number) << 58) >>> 46) |
+          (((utf8Bytes.at(++i) as number) << 58) >>> 52) |
+          (((utf8Bytes.at(++i) as number) << 58) >>> 58),
       );
     }
   }

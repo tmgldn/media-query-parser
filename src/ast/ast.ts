@@ -1,4 +1,4 @@
-import {
+import type {
   BooleanFeatureNode,
   ConditionNode,
   ConditionWithoutOrNode,
@@ -14,7 +14,13 @@ import {
   RatioNode,
   SingleRangeFeatureNode,
   ValueNode,
-} from "../utils.js";
+} from "../utils.ts";
+
+/**
+ * indexes into tokens when a successful match guarantees the token exists
+ * (noUncheckedIndexedAccess otherwise types index access as possibly-undefined)
+ */
+const at = <T>(ts: T[], index: number): T => ts.at(index) as T;
 
 export type Match<T> = { t: T; i: number } | undefined;
 
@@ -285,11 +291,11 @@ export const matchGeneralEnclosed = (ts: ParserToken[], i = 0): Match<GeneralEnc
       return {
         t: {
           _t: "general-enclosed",
-          tokens: ts.slice(i, j),
+          tokens: ts.slice(i, j + 1),
           start: a.start,
-          end: (ts.at(j) ?? ts[j - 1]).end,
+          end: at(ts, j).end,
         },
-        i: j,
+        i: j + 1,
       };
     }
   }
@@ -350,8 +356,13 @@ export const matchCondition = (ts: ParserToken[], i = 0): Match<ConditionNode> =
   const a = matchNot(ts, i);
   if (a) {
     return {
-      // eslint-disable-next-line security/detect-object-injection
-      t: { _t: "condition", op: "not", nodes: [a.t], start: ts[i].start, end: ts[a.i - 1].end },
+      t: {
+        _t: "condition",
+        op: "not",
+        nodes: [a.t],
+        start: at(ts, i).start,
+        end: at(ts, a.i - 1).end,
+      },
       i: a.i,
     };
   } else {
@@ -372,9 +383,8 @@ export const matchCondition = (ts: ParserToken[], i = 0): Match<ConditionNode> =
             _t: "condition",
             op: "and",
             nodes: [b.t, ...expressions],
-            // eslint-disable-next-line security/detect-object-injection
-            start: ts[i].start,
-            end: ts[lastI - 1].end,
+            start: at(ts, i).start,
+            end: at(ts, lastI - 1).end,
           },
           i: lastI,
         };
@@ -394,16 +404,20 @@ export const matchCondition = (ts: ParserToken[], i = 0): Match<ConditionNode> =
             _t: "condition",
             op: "or",
             nodes: [b.t, ...expressions],
-            // eslint-disable-next-line security/detect-object-injection
-            start: ts[i].start,
-            end: ts[lastI - 1].end,
+            start: at(ts, i).start,
+            end: at(ts, lastI - 1).end,
           },
           i: lastI,
         };
       }
       return {
-        // eslint-disable-next-line security/detect-object-injection
-        t: { _t: "condition", op: "and", nodes: [b.t], start: ts[i].start, end: ts[b.i - 1].end },
+        t: {
+          _t: "condition",
+          op: "and",
+          nodes: [b.t],
+          start: at(ts, i).start,
+          end: at(ts, b.i - 1).end,
+        },
         i: b.i,
       };
     }
@@ -417,8 +431,13 @@ export const matchConditionWithoutOr = (
   const a = matchNot(ts, i);
   if (a) {
     return {
-      // eslint-disable-next-line security/detect-object-injection
-      t: { _t: "condition", op: "not", nodes: [a.t], start: ts[i].start, end: ts[a.i - 1].end },
+      t: {
+        _t: "condition",
+        op: "not",
+        nodes: [a.t],
+        start: at(ts, i).start,
+        end: at(ts, a.i - 1).end,
+      },
       i: a.i,
     };
   } else {
@@ -439,16 +458,20 @@ export const matchConditionWithoutOr = (
             _t: "condition",
             op: "and",
             nodes: [b.t, ...expressions],
-            // eslint-disable-next-line security/detect-object-injection
-            start: ts[i].start,
-            end: ts[lastI - 1].end,
+            start: at(ts, i).start,
+            end: at(ts, lastI - 1).end,
           },
           i: lastI,
         };
       }
       return {
-        // eslint-disable-next-line security/detect-object-injection
-        t: { _t: "condition", op: "and", nodes: [b.t], start: ts[i].start, end: ts[b.i - 1].end },
+        t: {
+          _t: "condition",
+          op: "and",
+          nodes: [b.t],
+          start: at(ts, i).start,
+          end: at(ts, b.i - 1).end,
+        },
         i: b.i,
       };
     }
@@ -461,7 +484,7 @@ const RESERVED_MEDIA_TYPE_KEYWORDS = new Set(["only", "not", "and", "or", "layer
 export const matchQuery = (ts: ParserToken[]): Match<QueryNode> => {
   const a = matchCondition(ts, 0);
   if (a) {
-    return { t: { _t: "query", condition: a.t, start: 0, end: ts[a.i - 1].end }, i: a.i };
+    return { t: { _t: "query", condition: a.t, start: 0, end: at(ts, a.i - 1).end }, i: a.i };
   } else {
     const b = ts.at(0);
     if (b?._t === "ident") {
@@ -479,7 +502,7 @@ export const matchQuery = (ts: ParserToken[]): Match<QueryNode> => {
                   type: c.value,
                   condition: e.t,
                   start: 0,
-                  end: ts[e.i - 1].end,
+                  end: at(ts, e.i - 1).end,
                 },
                 i: e.i,
               };
@@ -495,7 +518,7 @@ export const matchQuery = (ts: ParserToken[]): Match<QueryNode> => {
           const g = matchConditionWithoutOr(ts, 2);
           if (g) {
             return {
-              t: { _t: "query", condition: g.t, type: b.value, start: 0, end: ts[g.i - 1].end },
+              t: { _t: "query", condition: g.t, type: b.value, start: 0, end: at(ts, g.i - 1).end },
               i: g.i,
             };
           }
@@ -509,7 +532,7 @@ export const matchQuery = (ts: ParserToken[]): Match<QueryNode> => {
 export const matchQueryList = (parsingTokens: ParserToken[]): QueryListNode => {
   const mediaQueriesParserTokens = splitMediaQueryList(parsingTokens);
 
-  if (mediaQueriesParserTokens.length === 1 && mediaQueriesParserTokens[0].length === 0) {
+  if (mediaQueriesParserTokens.length === 1 && mediaQueriesParserTokens[0]?.length === 0) {
     // '@media {' is fine, treat as all
     return { _t: "query-list", nodes: [{ _t: "query", type: "all", start: 0, end: 0 }] };
   } else {
@@ -558,7 +581,7 @@ export const splitMediaQueryList = (tokens: ParserToken[]): Array<ParserToken[]>
           break;
         }
       }
-      mediaQueriesParserTokens[mediaQueriesParserTokens.length - 1].push(token);
+      at(mediaQueriesParserTokens, -1).push(token);
     }
   }
   return mediaQueriesParserTokens;

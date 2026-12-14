@@ -1,4 +1,4 @@
-import { LexerToken, ParserToken, ParserError } from "../utils.js";
+import type { LexerToken, ParserError, ParserToken } from "../utils.ts";
 
 export const convertToParserTokens = (cssTokens: LexerToken[]): ParserToken[] | ParserError => {
   const tokens: ParserToken[] = [];

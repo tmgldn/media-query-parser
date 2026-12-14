@@ -1,0 +1,2360 @@
+[
+  [
+    "(orientation: landscape) and all and (min-width: 768px)",
+    [
+      0
+    ]
+  ],
+  [
+    "@large-up",
+    [
+      0
+    ]
+  ],
+  [
+    "@medium-up",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(max-width:659px)",
+    [
+      0
+    ]
+  ],
+  [
+    "(max-width: 320px)\n.myTable",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(max-width: 600px)",
+    [
+      0
+    ]
+  ],
+  [
+    "media queries from values\ncalculated in the @render-utilities-in\nloop\n----------------------------------------\n*/\n/*\n----------------------------------------\n@render-utility\n----------------------------------------\nBuild a utility from values calculated\nin the @render-utilities-in loop\n----------------------------------------\nTODO: Determine the proper use of\nunquote() in the following. Changed to\naccount for a 'interpolation near\noperators will be simplified in a\nfuture version of Sass' warning.\n----------------------------------------\n*/\n/*\n----------------------------------------\n@render-utilities-in\n----------------------------------------\nThe master loop that sets the building\nblocks of utilities from the values\nin individual rule settings and loops\nthrough all possible variants\n----------------------------------------\n*/\n/* stylelint-enable */\n.usa-list, .usa-prose > ul,\n.usa-prose > ol",
+    [
+      0,
+      1,
+      2
+    ]
+  ],
+  [
+    "only screen and(min-width:480px)",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and(min-width:760px)",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and(min-width:992px)",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and(min-width:768px)",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen (max-width:1920px) and (min-height:1200px)",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen (max-width:1920px) and (min-height:1080px)",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen (max-width:1600px) and (min-height:1600px)",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen (max-width:1280px) and (min-height:1024px)",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen (max-width:1920px) and (min-height:900px)",
+    [
+      0
+    ]
+  ],
+  [
+    "query based layout */\n/*****************************/\n\n@media screen and (min-width:    0px) and (min-height:    0px)",
+    [
+      0
+    ]
+  ],
+  [
+    "300px",
+    [
+      0
+    ]
+  ],
+  [
+    "print around this file, because I only want this style at print time\n  I changed page size to A4\n  I changed in :root --page-height: 23.4in\n  I changed in :root --page-width: 8.3in",
+    [
+      0,
+      1
+    ]
+  ],
+  [
+    "(max-width: 568px)\n.halfcircle",
+    [
+      0
+    ]
+  ],
+  [
+    "screen (min-width: 768px) and (max-width: 992px)",
+    [
+      0
+    ]
+  ],
+  [
+    "$(p-tablet)",
+    [
+      0
+    ]
+  ],
+  [
+    "$menu-media-query",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 768px)\n.col-sm-12",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 768px)\n.col-sm-2",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 768px)\n.col-sm-3",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 768px)\n.col-sm-1, .col-sm-10, .col-sm-11, .col-sm-12, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6, .col-sm-7, .col-sm-8, .col-sm-9",
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  ],
+  [
+    "*/\n\n.program-item",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(max-width:767px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(min-width:768px)",
+    [
+      0
+    ]
+  ],
+  [
+    "end*/\n#wrapper",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 992px)\n.container",
+    [
+      0
+    ]
+  ],
+  [
+    "$small",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and(max-width: 600px)",
+    [
+      0
+    ]
+  ],
+  [
+    "\n    \n/* Smartphones (portrait and landscape) ----------- */\n@media only screen and (min-width : 320px) and (max-width : 480px) \n",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and (-ms-high-contrast: active),\n                    -ms-high-contrast: none)",
+    [
+      1
+    ]
+  ],
+  [
+    "(min-width: 993px) */\n@media (min-width: 601px)\n",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 768px)\r\n.form .form-group + .form-group",
+    [
+      0
+    ]
+  ],
+  [
+    "min-width 1200px",
+    [
+      0
+    ]
+  ],
+  [
+    "all and(min-width: 600px)",
+    [
+      0
+    ]
+  ],
+  [
+    "changes******/\n@media (min-width: 1366px)",
+    [
+      0
+    ]
+  ],
+  [
+    "not all, not all, only screen and (min--moz-device-pixel-ratio: 2), not all",
+    [
+      0,
+      1,
+      3
+    ]
+  ],
+  [
+    "only screen and (-Webkit-min-device-pixel-ratio: 1.5),\n@media only screen and (-moz-min-device-pixel-ratio: 1.5),\n@media only screen and (-o-min-device-pixel-ratio: 3/2),\n@media only screen and (min-device-pixel-ratio: 1.5)",
+    [
+      1,
+      2,
+      3
+    ]
+  ],
+  [
+    "all and (max-width: 100%",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and (min-width: 600px)*/\n@media (min-width: 600px)",
+    [
+      0
+    ]
+  ],
+  [
+    "block, will apply to any screen size */\n#somethingorother",
+    [
+      1
+    ]
+  ],
+  [
+    "screen and (min-color-index:0) and(-webkit-min-device-pixel-ratio:0)\n",
+    [
+      0
+    ]
+  ],
+  [
+    "screen\\0 and (max-width:599px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen\\0 and (min-width:600px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen\\0 and (min-width:600px) and (max-width:959px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen\\0 and (min-width:960px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen\\0 and (min-width:960px) and (max-width:1279px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen\\0 and (min-width:1280px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen\\0 and (min-width:1280px) and (max-width:1919px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen\\0 and (min-width:1920px)",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and (max-width: 992px)\n.container",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 1300px)\n\t.content_box",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 992px)\n\t.content_box",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 971px)\n\t.content_box",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 1100px)\nfooter .sitemap",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 971px)\nfooter .sitemap",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 1300px)\nnav ul li a",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 1200px)\nnav ul li a",
+    [
+      0
+    ]
+  ],
+  [
+    "END*/\n@media (min-width: 992px) and (max-width: 1199px)",
+    [
+      0
+    ]
+  ],
+  [
+    "\\\\0 screen",
+    [
+      0
+    ]
+  ],
+  [
+    "(max-width: 700px)` rules due to a bug in the css checker */\n/* see https://github.com/rust-lang/rust/pull/71237#issuecomment-618170143 */\n.content .highlighted.mod, .content .highlighted.externcrate",
+    [
+      0,
+      1
+    ]
+  ],
+  [
+    "only screen and(min-width:992px)",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-resolution:1.25dppx),not all,(-webkit-min-device-pixel-ratio:1.25),not all",
+    [
+      1,
+      3
+    ]
+  ],
+  [
+    "only screen and (max-width: 480px)\n   * TABLET         @media only screen and (min-width: 768px) and (max-width: 1024px)\n   * DESKTOP        @media (min-width: 1025px)\n*/\n/***********************************/\n/***********************************/\n#content",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(min-width:600px)",
+    [
+      0
+    ]
+  ],
+  [
+    "#",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and (min-width: 1200px)*/\n@media screen and (max-width: 37.5em)",
+    [
+      0
+    ]
+  ],
+  [
+    "all */\n",
+    [
+      0
+    ]
+  ],
+  [
+    "context*/\n.classA",
+    [
+      0
+    ]
+  ],
+  [
+    "tablet] declares styles that will apply when the screen is in tablet view\r\n[@media mobile] declares styles that will apply when the screen is in mobile view\r\n===========================================================================================================================================================*/\r\n\r\n@media tablet\r\n",
+    [
+      0
+    ]
+  ],
+  [
+    "screen type property like \"screen, handheld, print, etc...\"\n * @param \t\t",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and (min-width:769px), */\n@media all and (orientation : landscape),\nprint",
+    [
+      1
+    ]
+  ],
+  [
+    "(min-width: 600px",
+    [
+      0
+    ]
+  ],
+  [
+    "query min-width if necessary\n*/\n\n.row-flex > div[class*=\"col-\"]",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 768px)\n.navbar-nav > li > a",
+    [
+      0
+    ]
+  ],
+  [
+    "(max-width: 568px) .halfcircle",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and (min-width: 992px)\nhtml",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and (min-width: 0)\nhtml",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and (min-width: 384px) and (max-width: 384px),\nonly screen and (min-width: 800px) and (max-width: 800px),\nonly screen and (min-width: 412px) and (max-width: 414px),\n   ",
+    [
+      3
+    ]
+  ],
+  [
+    "(max-width: 767px) .wings",
+    [
+      0
+    ]
+  ],
+  [
+    "not all",
+    [
+      0
+    ]
+  ],
+  [
+    "HEADER/NAV CSS HERE */\n\n  .container header",
+    [
+      0
+    ]
+  ],
+  [
+    "when the screen is too small for the image viewer */\n}\n\n#hero",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 640px) and (max-width: 767px) and only screen and (-webkit-min-device-pixel-ratio: 2), (min-width: 640px) and (max-width: 767px) and only screen and (min--moz-device-pixel-ratio: 2), (min-width: 640px) and (max-width: 767px) and only screen and (-o-min-device-pixel-ratio: 2/1), (min-width: 640px) and (max-width: 767px) and only screen and (min-device-pixel-ratio: 2), (min-width: 640px) and (max-width: 767px) and only screen and (min-resolution: 192dpi), (min-width: 640px) and (max-width: 767px) and only screen and (min-resolution: 2dppx)",
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  ],
+  [
+    "(min-width: 768px) and only screen and (-webkit-min-device-pixel-ratio: 2), (min-width: 768px) and only screen and (min--moz-device-pixel-ratio: 2), (min-width: 768px) and only screen and (-o-min-device-pixel-ratio: 2/1), (min-width: 768px) and only screen and (min-device-pixel-ratio: 2), (min-width: 768px) and only screen and (min-resolution: 192dpi), (min-width: 768px) and only screen and (min-resolution: 2dppx)",
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  ],
+  [
+    "(min-width: 992px) and only screen and (-webkit-min-device-pixel-ratio: 2), (min-width: 992px) and only screen and (min--moz-device-pixel-ratio: 2), (min-width: 992px) and only screen and (-o-min-device-pixel-ratio: 2/1), (min-width: 992px) and only screen and (min-device-pixel-ratio: 2), (min-width: 992px) and only screen and (min-resolution: 192dpi), (min-width: 992px) and only screen and (min-resolution: 2dppx)",
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  ],
+  [
+    "(min-width: 1200px) and only screen and (-webkit-min-device-pixel-ratio: 2), (min-width: 1200px) and only screen and (min--moz-device-pixel-ratio: 2), (min-width: 1200px) and only screen and (-o-min-device-pixel-ratio: 2/1), (min-width: 1200px) and only screen and (min-device-pixel-ratio: 2), (min-width: 1200px) and only screen and (min-resolution: 192dpi), (min-width: 1200px) and only screen and (min-resolution: 2dppx)",
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  ],
+  [
+    "(min-width: 1800px) and only screen and (-webkit-min-device-pixel-ratio: 2), (min-width: 1800px) and only screen and (min--moz-device-pixel-ratio: 2), (min-width: 1800px) and only screen and (-o-min-device-pixel-ratio: 2/1), (min-width: 1800px) and only screen and (min-device-pixel-ratio: 2), (min-width: 1800px) and only screen and (min-resolution: 192dpi), (min-width: 1800px) and only screen and (min-resolution: 2dppx)",
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  ],
+  [
+    "screen and(min-width: 768px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(max-width:768px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(max-width: 358px)",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and min-width 768px and max-width 991px",
+    [
+      0
+    ]
+  ],
+  [
+    "max-width 360px",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and max-width 767px",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and min-width 768px",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 1200px) .container",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 992px) .container",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(max-width: 576px)",
+    [
+      0
+    ]
+  ],
+  [
+    "queries for responsive design.\n * These override the primary('mobile first') styles.\n *\n * ! Ensure your main styling comes before this !\n *\n * ---------------------------------- */\n\n.topbar",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and (min-color-index: 0) and(-webkit-min-device-pixel-ratio:0)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(max-width:960px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(max-width:1400px)",
+    [
+      0
+    ]
+  ],
+  [
+    "only all and (max-width: 37.4375em) and only all and (max-width: 37.4375em)",
+    [
+      0
+    ]
+  ],
+  [
+    "only all and (max-width: 37.4375em) and only all and (max-width: 37.4375em) and only all and (max-width: 37.4375em)",
+    [
+      0
+    ]
+  ],
+  [
+    ".nav(min-width: 80px",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and (min-device-width : 768px) and (max-device-width : 1024px) and (orientation : landscape)\n*/\n\n@media screen and (min-width: 768px) and (max-width: 1024px) and (orientation: landscape)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and (min-device-width : 768px) and (max-device-width : 1024px) and (orientation : portrait)\n*/\n\n@media screen and (min-width: 768px) and (max-width: 1024px) and (orientation: portrait)",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and (min-device-width: 800px) and(max-device-width: 1280px) and (device-aspect-ratio: 5/8) and (-webkit-min-device-pixel-ratio: 1.33) and (orientation: portrait)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(max-height: 450px )",
+    [
+      0
+    ]
+  ],
+  [
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/\n@media (min-width: 40em)",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 768px)\n .navbar",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and (max-width:  575px ) and screen and (min-width:0) and (max-width:calc(1512px - 1px)) and (orientation:landscape)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and (max-width:  575px ) and screen and (min-width:0) and (max-width:calc(1512px - 1px)) and (orientation:portrait)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and (max-width:  575px ) and screen and (min-width:1512px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and (min-width:  576px ) and screen and (max-width:  575px )",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and (pointer: coarse) and (max-width: 1024px), screen and (max-width:  799px ) and only screen and (pointer: coarse) and (max-width: 1024px), screen and (max-width:  799px )",
+    [
+      1
+    ]
+  ],
+  [
+    "screen and (min-width:  768px ) and screen and (max-width:  767px )",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: $full-width + $sidebar-width) query which sets font-size to 110% */\n  font-size: 100% !important",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and (max-width: 1024px) and (min-width: 991px",
+    [
+      0
+    ]
+  ],
+  [
+    "(orientation:landscape) and all and (min-width:768px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and (max-width:$tablet-break-small - 1)\n *       width: 100%\n *       border-right: 0\n *       border-bottom: 2px solid #e8e8e8\n *       height: 300px\n *     @media screen and (max-width: $handheld-break-small - 1)\n *       height: 250px\n *\n *     .bg-image\n *       img\n *         max-width: none \n *\n *     .v-middle-wrapper\n *       .caption\n *         position: absolute\n *         left: 61px\n *         padding: 12px\n *         background: #3bb7da\n *\n *         h6\n *           color: #fff\n *           font-size: 14px\n *           line-height: 10px\n *\n *     .text-holder\n *       border-left: 2px solid #3db5e6\n *       padding-left: 28px\n *       position: absolute\n *       bottom: 30px\n *       right: 30px\n *       left: 30px\n *       color: #fff\n *\n *       .post-date\n *         font-weight: bold\n *\n *       h5\n *         margin: 9px 0 12px 0\n *         @media screen and (max-width: $handheld-break-small - 1)\n *           margin: 3px 0 4px 0\n *\n *       p\n *\n *         margin-bottom: 12px\n *         @media screen and (max-width: $handheld-break-small - 1)\n *           margin-bottom: 4px\n *       a\n *         text-decoration: underline\n *         +transition-varible(all, 0.3s, ease)\n *         &:hover\n *           color: #1fa4d4\n *\n *   .visual-text\n *\n *     width: 37.4%\n *     float: left\n *     @media screen and (max-width:$tablet-break-small - 1)  \n *       width: 100%\n *\n *     .bluebox\n *\n *       background: #42809d\n *       padding: 0 0 0 30px\n *       position: relative\n *       height: 192px\n *       @media screen and (max-width:$tablet-break-small - 1)  \n *         height: 160px\n *       &:last-of-type \n *         border-bottom: 2px solid #e8e8e8\n *\n *       .padding40\n *         padding: 36px 0\n *\n *       .caption\n *         max-width: 110px\n *         height: 30px\n *         background: #3bb7da\n *         padding: 10px 6px\n *         display: inline-block\n *         margin-left: 21px\n *\n *         h6\n *           color: #fff\n *           font-size: 14px\n *           text-transform: uppercase\n *           line-height: 10px\n *\n *       .news\n *         padding: 0 0 0 18px\n *         color: #fff\n *         border-left: 2px solid #3db5e6\n *         font-weight: bold\n *\n *         h5\n *           margin-bottom: 20px\n *           line-height: 26px\n *           font-family: $Roboto Condensed\n *\n *         a\n *           text-decoration: underline\n *           +transition-varible(all, 0.3s, ease)\n *\n *           &:after\n *             content: url('/wp-content/themes/hortonworks/images/read-icon.png')\n *\n *           &:hover\n *             color: #1fa4d4\n *\n *             &:after\n *               content: url('/wp-content/themes/hortonworks/images/read-icon2.png')\n *\n *   a\n *     color: #fff\n *     font-weight: bold\n *     @media screen and (max-width: $handheld-break-small - 1)\n *       font-size: 18px\n *   .col-three\n *     overflow: hidden\n *\n *     &:first-child\n *       border-left: 0\n *       border-right: 0\n *\n *     &:last-child\n *       border: 0\n *\n *     &:hover \n *       .move-up\n *         +transform(translateY(-30px))\n *       .hover-btn\n *         opacity: 1\n *         +transform(translateY(-120px))\n *\n *   .hover-btn\n *     opacity: 0\n *     +transform(translateY(-60px))\n *     +transition-varible(all, .5s, ease)\n *\n *   .v-middle-wrapper\n *     background: rgba(0,0,0,0.6)\n *\n *   .top-label\n *\n *     .blue-label\n *       padding: 4px 27px\n *\n *   .move-up\n *     max-width: 345px\n *     color: #fff\n *     margin: 0 auto\n *     +transform(translateY(0))\n *     +transition-varible(all, .5s, ease)\n *\n *   p\n *     color: #fff\n *\n * li\n *   display: inline-block\n *   vertical-align: top\n *   margin: 0 -5px 0 0 \n *\n *   .blue-label\n *     background: #c4c4c4\n *     color: #000\n *     font-family: $Roboto-regular\n *     &.active\n *       background: #3bb7da\n *       color: #fff */\n#tab2",
+    [
+      0
+    ]
+  ],
+  [
+    "end */\n",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(min-width:769px)",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 1200px)\n.container",
+    [
+      0
+    ]
+  ],
+  [
+    "(max-device-width: 480px) and(orientation: landscape)",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 768px) and(max-width: 991px)",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 992px) and(max-width: 1199px)",
+    [
+      0
+    ]
+  ],
+  [
+    "queries for responsive design.\r\n * These override the primary('mobile first') styles.\r\n *\r\n * ! Ensure your main styling comes before this !\r\n *\r\n * ---------------------------------- */\r\n\r\n.topbar",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and (-webkit-min-device-pixel-ratio:1.5),not all",
+    [
+      1
+    ]
+  ],
+  [
+    "only screen and (-webkit-min-device-pixel-ratio:2),not all",
+    [
+      1
+    ]
+  ],
+  [
+    "only screen and (-webkit-min-device-pixel-ratio:3),not all",
+    [
+      1
+    ]
+  ],
+  [
+    "qualifier so Netscape 4 ignores it */\n@media screen, print",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and(max-width: 767px)",
+    [
+      0
+    ]
+  ],
+  [
+    "queries\n---------------------------------------------------\n*/\n\n@media screen and (min-width: 768px)",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 993px)\n\n      .c-tours .tours__table .tours__table-row",
+    [
+      0
+    ]
+  ],
+  [
+    "queries */\n@media (max-width: 900px)",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 768px) (max-width: 867px)",
+    [
+      0
+    ]
+  ],
+  [
+    "Queries*/\n\n/*@media (max-width: 767px*/\n\n@media (max-width: 767px)",
+    [
+      0
+    ]
+  ],
+  [
+    "(max-width: 592px)*/\n\n@media (max-width: 592px)",
+    [
+      0
+    ]
+  ],
+  [
+    "(max-width: 452px)*/\n\n@media (max-width: 452px)",
+    [
+      0
+    ]
+  ],
+  [
+    "(max-width: 350px*/\n\n@media (max-width: 350px)",
+    [
+      0
+    ]
+  ],
+  [
+    "(max-width: 350px)*/\n\n@media (max-width: 286px)",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and(max-width:580px)",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen  and  (max-device-width:630px) and  (min-resolution: 160dpi) and (orientation: portrait) */\n     body",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and (min-width: 900px), @media only screen and (min-device-width: 900px)",
+    [
+      1
+    ]
+  ],
+  [
+    "only screen and(max-width=100%)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and (max-width:767px) and screen and (max-width:991px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and (max-width:767px) and screen and (max-width:767px)",
+    [
+      0
+    ]
+  ],
+  [
+    "not all, not all",
+    [
+      0,
+      1
+    ]
+  ],
+  [
+    "(max-width: 767px)\n\n.error-page h1\nfont-size: 32vw + p\nfont-size: 8vw\nline-height: 10vw\nmax-width: 70vw\n",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 768px) .navbar",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width:769px",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 768px)\napp.css:5\n.form-inline .form-control",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(prefers-reduced-motion: reduce)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(-ms-high-contrast: active),\n(-ms-high-contrast: none)",
+    [
+      0
+    ]
+  ],
+  [
+    "all and(max-width: 240px)",
+    [
+      0
+    ]
+  ],
+  [
+    "all and(min-width: 241px) and(max-width: 480px)",
+    [
+      0
+    ]
+  ],
+  [
+    "all and(min-width: 481px) and(max-width: 768px)",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and(max-width: 1320px)",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and(min-width: 1200px) and(max-width: 1500px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(max-width: 800px)",
+    [
+      0
+    ]
+  ],
+  [
+    "$(mq-mobile)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen (min-width: 1199px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen\\0 and (min-width:1601px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen\\0 and (max-width:1024px)",
+    [
+      0
+    ]
+  ],
+  [
+    "not all, (-webkit-transform-3d)",
+    [
+      0
+    ]
+  ],
+  [
+    "not all, not all, not all",
+    [
+      0,
+      1,
+      2
+    ]
+  ],
+  [
+    "not all, only screen and (min-resolution: 144dpi)",
+    [
+      0
+    ]
+  ],
+  [
+    "(max-height: $largest-screen-size-in-bucket – 110px)\n\n    + We assume 190px are needed for context around the image:\n      img",
+    [
+      0
+    ]
+  ],
+  [
+    "all and (min-width:",
+    [
+      0
+    ]
+  ],
+  [
+    "(max-width: 700px)` rules due to a bug in the css checker */\n/* see https://github.com/rust-lang/rust/pull/71237#issuecomment-618170143 */\n.search-input:focus",
+    [
+      0
+    ]
+  ],
+  [
+    "qualifier so Netscape 4 ignores it */\n@media screen",
+    [
+      0
+    ]
+  ],
+  [
+    "not all, (min-resolution: 168dpi)",
+    [
+      0
+    ]
+  ],
+  [
+    "not all, (min-width: 374px) and (min-resolution: 168dpi)",
+    [
+      0
+    ]
+  ],
+  [
+    "not all, (min-width: 480px) and (min-resolution: 168dpi)",
+    [
+      0
+    ]
+  ],
+  [
+    "not all, (min-width: 718px) and (min-resolution: 168dpi)",
+    [
+      0
+    ]
+  ],
+  [
+    "not all, (min-width: 1024px) and (min-resolution: 168dpi)",
+    [
+      0
+    ]
+  ],
+  [
+    "not all, (min-width: 1292px) and (min-resolution: 168dpi)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(min-width:450px)and(max-width:850px)",
+    [
+      0
+    ]
+  ],
+  [
+    "(max-width:600px) ._26WmF",
+    [
+      0
+    ]
+  ],
+  [
+    "(max-width:600px) ._2BWW_",
+    [
+      0
+    ]
+  ],
+  [
+    "(max-width:600px) ._2-f1I",
+    [
+      0
+    ]
+  ],
+  [
+    "(max-width: 768px) panel > [panel-hide]: hide */\n\ngs-panel[dismissible] > [panel-hide]",
+    [
+      0
+    ]
+  ],
+  [
+    "screen, projection */ \n\n/* ---------------------------------------------------------------------------- */\n\n@media print",
+    [
+      1
+    ]
+  ],
+  [
+    "print */\n\n@font-face",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(max-width: 800px)",
+    [
+      0
+    ]
+  ],
+  [
+    "é uma regra css que requer certos parametros*/\n        #page-landing #container",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and(max-width: 998px)\n",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and(max-width:768px)\n",
+    [
+      0
+    ]
+  ],
+  [
+    "$(media-tablet-up)",
+    [
+      0
+    ]
+  ],
+  [
+    "(max-width: 767px) \n-------------------------------------------------------------------------------*/\n@media (max-width: 768px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and (min-width: 784px)\r\n.container-main .catalog-full-screen .catalog-results .item-cards-stackable .item-card, .container-main .splash.catalog-full-screen .catalog-results .item-cards-stackable .item-card",
+    [
+      0,
+      1
+    ]
+  ],
+  [
+    "(max-width: 991px)\r\n.section .container-header",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(min-width:481px) ",
+    [
+      0
+    ]
+  ],
+  [
+    "(--retina-query) */\n@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi), (min-resolution: 2dppx)",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and (max-width: 992px) nav .brand-logo",
+    [
+      0
+    ]
+  ],
+  [
+    "tag that prevented \n * validation\n */\n\n/* use a smaller base size for small screens */\n@media (max-device-width: 480px) and (orientation: portrait),\n (max-device-width: 640px) and (orientation: landscape)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(max-width:300px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(max-width:760px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and (min-width: 60em) and(max-width: 76.1875em)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and (min-width: 30em) and(max-width: 44.9375em)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and (min-width: 45em) and(max-width: 59.9375em)",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and (max-width: 991px",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and (min-width: 0px) and (max-width: 799px)\r\n@media screen and (min-width: 800px) and (max-width: 2000px)*/\r\n/*FOR TAB - @media only screen and (min-device-width : 0px) and (max-device-width : 799px)*/\r\n@media screen and (min-width: 0px) and (max-width: 800px)",
+    [
+      0
+    ]
+  ],
+  [
+    "not all, (min-resolution: 192dpi)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and (max-width: 768px) START */\n\n  @media screen and (max-width: 768px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and (max-width: 768px) END */\n\n\n  /* @media screen and (max-width: 575px) START */\n\n\n  @media screen and (max-width: 575px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and (max-width: 575px) END */\n\n",
+    [
+      0
+    ]
+  ],
+  [
+    "@min-992",
+    [
+      0
+    ]
+  ],
+  [
+    "$phoenix-template-phone-or-smaller",
+    [
+      0
+    ]
+  ],
+  [
+    "$phoenix-template-tablet-or-smaller",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and (max-width: 960px)\n.member-title",
+    [
+      0
+    ]
+  ],
+  [
+    "e uma regra que funciona quando atigi um padrão */",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 700px)*/\n\n",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 992px)\n.col-lg-6",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and(max-width: 320px)",
+    [
+      0
+    ]
+  ],
+  [
+    "(max-width: 460px)\n  \n#tribute-link",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and (max-width:  575px ) and screen and (min-width:0) and (max-width:calc(1595.16px - 1px)) and (orientation:landscape)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and (max-width:  575px ) and screen and (min-width:0) and (max-width:calc(1595.16px - 1px)) and (orientation:portrait)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and (max-width:  575px ) and screen and (min-width:1595.16px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(max-width:1232px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(max-width:1115px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(max-width:1028px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(max-width:950px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(max-width:830px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(max-width:700px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(max-width:630px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(max-width:500px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(max-width:400px)",
+    [
+      0
+    ]
+  ],
+  [
+    "*/\n/** @name \tSetting mixins This are all the mixins that are exposed by gridle for the setting up your grid. */\n/** Setting up your grid @param \t\t",
+    [
+      0
+    ]
+  ],
+  [
+    "screen type property like \"screen, handheld, print, etc...\" @param \t\t",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(max-width: 1300px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and max-width767px",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and -webkit-min-device-pixel-ratio0",
+    [
+      0
+    ]
+  ],
+  [
+    "max-device-width480px and orientationlandscape",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and min-width768px",
+    [
+      0
+    ]
+  ],
+  [
+    "all and transform-3d,-webkit-transform-3d",
+    [
+      0
+    ]
+  ],
+  [
+    "min-width768px and max-width991px",
+    [
+      0
+    ]
+  ],
+  [
+    "min-width992px and max-width1199px",
+    [
+      0
+    ]
+  ],
+  [
+    "only all */\n\n@media only all",
+    [
+      0
+    ]
+  ],
+  [
+    "changes */ }\n  body:after",
+    [
+      0
+    ]
+  ],
+  [
+    "767s*/\r\n",
+    [
+      0
+    ]
+  ],
+  [
+    " only screen and(min-width:360px)\nand (min-width:414)\nand (min-width:480)\nand (min-width:540)\n\n",
+    [
+      0
+    ]
+  ],
+  [
+    "(max-width: 500px) */\n/*",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and(min-width: 320px)",
+    [
+      0
+    ]
+  ],
+  [
+    "before making changes!\n\t++++++++++++++++++++++\n\n*/\n/* animation on hover, also on mobile (collapsing) */\n.dropdown-menu",
+    [
+      0
+    ]
+  ],
+  [
+    "on bottom\n*/\n.dropdown-link",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and(max-width:600px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and max-width767px",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and -webkit-min-device-pixel-ratio0",
+    [
+      0
+    ]
+  ],
+  [
+    "max-device-width480px and orientationlandscape",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and min-width768px",
+    [
+      0
+    ]
+  ],
+  [
+    "all and transform-3d,-webkit-transform-3d",
+    [
+      0
+    ]
+  ],
+  [
+    "min-width768px and max-width991px",
+    [
+      0
+    ]
+  ],
+  [
+    "min-width992px and max-width1199px",
+    [
+      0
+    ]
+  ],
+  [
+    "print or (max-width: 992px)",
+    [
+      0
+    ]
+  ],
+  [
+    "print or (max-width: 767px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen (min-width : 850px) (min-width : 900px)",
+    [
+      0
+    ]
+  ],
+  [
+    "@media-phone",
+    [
+      0
+    ]
+  ],
+  [
+    "all and (min-width: 981px) and all and (max-width: 980px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen (max-width: 600px)",
+    [
+      0
+    ]
+  ],
+  [
+    "not all, (-webkit-transform-3d)\n.carousel-inner>.item",
+    [
+      0,
+      1
+    ]
+  ],
+  [
+    "(min-width: 992px)\n.header_area .navbar .nav .nav-item.submenu ul",
+    [
+      0
+    ]
+  ],
+  [
+    "screen ('max-width:768px')",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(min-width:992px)",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and (min-width: 770px)\n.col1-layout .col-main .widget",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and (min-width: 480px)\n.products-grid",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 660px) #wrap",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 768px) #wrap",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 992px) #wrap",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 1200px) #wrap",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and (max-device-width: 375px) and (orientation: portrait) */\n.topnav a:hover",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 992px)\n  .col-md-6",
+    [
+      0
+    ]
+  ],
+  [
+    "(max-width:991px) and only screen and (min-width:992px)",
+    [
+      0
+    ]
+  ],
+  [
+    "( max-width :991px) and only screen and (min-width:992px)",
+    [
+      0
+    ]
+  ],
+  [
+    ">tablet, <=desktop",
+    [
+      0,
+      1
+    ]
+  ],
+  [
+    "screen() precisamos determinar os parâmetros min e max width para que a media respeite.\n    ex:\n\n                @media screen and (min-width:1024px) and (max-width: 1440px)\n\n                obs: por ao escrever media screen selecione o comando,se você não seleciona por algum motivo não funciona\n*/\n\n@media screen and (min-width:0px) and (max-width:320px) and (min-height:0px) and (max-height:568px) and (orientation: portrait) /*Celular tamanho P*/",
+    [
+      0,
+      1
+    ]
+  ],
+  [
+    "for better user experience.\n  \n@media (prefers-reduced-motion: no-preference)",
+    [
+      0
+    ]
+  ],
+  [
+    "$(l-tablet)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and (min-width: 767px)\n.header-text-pin",
+    [
+      0
+    ]
+  ],
+  [
+    "@mobile",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(max-width: 760px)",
+    [
+      0
+    ]
+  ],
+  [
+    "print */\n\n\n/* ---------------------------------------------------------------------------------------------\n\t\t\t\t\t\t\tCharspan\n--------------------------------------------------------------------------------------------- */\nSPAN.charspan-keyboardEntry",
+    [
+      0
+    ]
+  ],
+  [
+    "print */\n\n/* head block - sets head region margins */\ndiv.head-block",
+    [
+      0
+    ]
+  ],
+  [
+    "print */\n\n/* ask-me stuff */\n\nform.ask-me",
+    [
+      0
+    ]
+  ],
+  [
+    "print */\n\n/* -----------------------------------------------------------------------------------------------\n\t\t\t\t\t\t\t\tTopic footing (comments section) elements\n ----------------------------------------------------------------------------------------------- */\n\nDIV.footer-block",
+    [
+      0
+    ]
+  ],
+  [
+    "print */\n\n/* -----------------------------------------------------------------------------------------------\n\t\t\t\t\t\t\t\tArt related elements\n ----------------------------------------------------------------------------------------------- */\n\nP.figure-title",
+    [
+      0
+    ]
+  ],
+  [
+    "print */\n\n\ndiv.tab-content",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width:768px)\n.sidebar",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 576px)\nh2, .h2, .fz-2",
+    [
+      0,
+      1,
+      2
+    ]
+  ],
+  [
+    "(min-width: 576px)\n.section-head .subtitle",
+    [
+      0
+    ]
+  ],
+  [
+    "further down */\n  background: none !important",
+    [
+      0
+    ]
+  ],
+  [
+    "(max-width: 768px)\n#navbarNavDropdown",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 768px)\n.navbar-expand-md .navbar-collapse",
+    [
+      0
+    ]
+  ],
+  [
+    "queries section\n*****************************************/\n@media screen and (max-width: 992px)",
+    [
+      0
+    ]
+  ],
+  [
+    "queries section\n*****************************************/\n\n/****************************************\n Start Animation section\n*****************************************/\n.preloader18",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen (width: 770px)",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 768px)\r\n.col-md-6",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 768px)\r\n.col-md-3",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and (-webkit-min-device-pixel-ratio: 1.5), only screen and (min--moz-device-pixel-ratio: 1.5), only screen and (-o-min-device-pixel-ratio: 3/2),\n",
+    [
+      3
+    ]
+  ],
+  [
+    "only screen and(max-width:330px)",
+    [
+      0
+    ]
+  ],
+  [
+    "all and(-webkit-max-device-pixel-ratio:10000),not all and(-webkit-min-device-pixel-ratio:0)",
+    [
+      0,
+      1
+    ]
+  ],
+  [
+    "all */\n\n@media only screen and (max-width: 600px)\n",
+    [
+      0
+    ]
+  ],
+  [
+    "all */\n\n.org-ul",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and (max-width: 480px)\n    display: block\n    float: none\n    &:not(:first-child)\n      margin-left: 0\n      margin-top: 15px\n  svg\n    fill: none\n    vertical-align: middle\n    circle\n      stroke-width: 2\n      stroke: #C8CCD4\n    path\n      stroke: #008FFF\n      &.inner\n        stroke-width: 6\n        stroke-dasharray: 19\n        stroke-dashoffset: 19\n      &.outer\n        stroke-width: 2\n        stroke-dasharray: 57\n        stroke-dashoffset: 57\n  input\n    display: none\n    &:checked + svg\n      path\n        transition: all .4s ease\n        &.inner\n          stroke-dashoffset: 38\n          transition-delay: .3s\n        &.outer\n          stroke-dashoffset: 0\n  span\n    display: inline-block\n    vertical-align: middle\n\n/*end*/ \n\n/*LOCK SCREEN CONF*/\n#showtime",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(max-width:768px)",
+    [
+      0
+    ]
+  ],
+  [
+    "(max-width:991px) and only screen and (min-width:992px)",
+    [
+      0
+    ]
+  ],
+  [
+    "@screen-small",
+    [
+      0
+    ]
+  ],
+  [
+    "@screen-small-above",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and(max-width:767px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen **/\n\n@media print \n",
+    [
+      0
+    ]
+  ],
+  [
+    "(-webkit-min-device-pixel-ratio:1.25),(min-resolution:120dpi),not all",
+    [
+      2
+    ]
+  ],
+  [
+    "(min-width: 768px)\n.container",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 576px)\n.container",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 1px)*/\r\n\r\n.ranimg",
+    [
+      0
+    ]
+  ],
+  [
+    "(max-width: 650px) Reduce font-sizes for better readability on smaller devices */\n\tbody, input, textarea",
+    [
+      0
+    ]
+  ],
+  [
+    "does not allow more than one in a row */\n@custom-media --no-touch-device screen and (hover: none)",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and max-width 767px,only screen and max-device-width 767px",
+    [
+      0,
+      1
+    ]
+  ],
+  [
+    "only screen and min-width 768px and max-width 1024px",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and min-device-width 768px and max-device-width 1024px and orientation landscape",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and -webkit-min-device-pixel-ratio 2,\r\r\nonly screen and min--moz-device-pixel-ratio 2,\r\r\nonly screen and -o-min-device-pixel-ratio 21,\r\r\nonly screen and min-device-pixel-ratio 2,\r\r\nonly screen and min-resolution 192dpi,\r\r\nonly screen and min-resolution 2dppx",
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  ],
+  [
+    "(min-width: 768px)\n    .modal.stick-up .modal-dialog",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 768px)\n    .modal .modal-dialog",
+    [
+      0
+    ]
+  ],
+  [
+    "screen (min-width: 321px) and (max-width: 760px)",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 768px)\n    .navbar-nav > li > a",
+    [
+      0
+    ]
+  ],
+  [
+    "((min-width: 600px) and max-width: 899) */\n@media (min-width: 900px) and (max-width: 1023px)",
+    [
+      0
+    ]
+  ],
+  [
+    "((min-width: 900px) and max-width: 1023px) */\n@media (min-width: 1024px)",
+    [
+      0
+    ]
+  ],
+  [
+    "(min-width: 1024px)\t*/\n",
+    [
+      0
+    ]
+  ],
+  [
+    "queries to reduce their size for mobile, then\n * universal decs that make the links within headings take their color rather\n * than the default link colors.\n * All the heading elements have no margin, so spacer components are used for\n * vertical rhythm.\n */\nh1,\n.heading--h1",
+    [
+      0,
+      1,
+      2,
+      3
+    ]
+  ],
+  [
+    "(max-width:767px) and screen and (min-width:768px)",
+    [
+      0
+    ]
+  ],
+  [
+    "mobile only-------------------------------------- */\n\n@media only screen and (max-width: 768px)",
+    [
+      0
+    ]
+  ],
+  [
+    "desktop only -------------------------------------- */\n\n@media only screen and (min-width: 768px)",
+    [
+      0
+    ]
+  ],
+  [
+    "all and(min-width: 421px) and (max-width: 768px)",
+    [
+      0
+    ]
+  ],
+  [
+    "(update: slow) unknown (hover: none)",
+    [
+      0
+    ]
+  ],
+  [
+    "print body",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(max-width: 768 px)",
+    [
+      0
+    ]
+  ],
+  [
+    "max-width 1101px and min-width 1092px",
+    [
+      0
+    ]
+  ],
+  [
+    "max-width 1091px and min-width 986px",
+    [
+      0
+    ]
+  ],
+  [
+    "max-width 985px and min-width 975px",
+    [
+      0
+    ]
+  ],
+  [
+    "max-width 974px and min-width 708px",
+    [
+      0
+    ]
+  ],
+  [
+    "max-width 707px and min-width 650px",
+    [
+      0
+    ]
+  ],
+  [
+    "max-width 649px and min-width 597px",
+    [
+      0
+    ]
+  ],
+  [
+    "max-width 596",
+    [
+      0
+    ]
+  ],
+  [
+    "max-width 650px",
+    [
+      0
+    ]
+  ],
+  [
+    "screen */\n\n@media print",
+    [
+      0
+    ]
+  ],
+  [
+    "screen */\n@media (prefers-color-scheme: dark)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen */\n} /* @media prefers-dark */\n",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and (min-width: 28rem)\n#pagina-login",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and (max-width:767px) and (min-color-index:0) and(-webkit-min-device-pixel-ratio:0)",
+    [
+      0
+    ]
+  ],
+  [
+    "(max-width: 991px) and only screen and (min-width: 992px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen & (min-width: 24em)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen & (min-width: 40em)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(max-width:950px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen and(max-width: 567px)",
+    [
+      0
+    ]
+  ],
+  [
+    "not all, (-webkit-transform-3d)",
+    [
+      0
+    ]
+  ],
+  [
+    "(max-width: 559px)  : Smart Phone\n * @m = @media (max-width: 959px)  : Tablet / Smart Phone(Landscape)\n * @l = @media (max-width: 1359px) : Tablet(Landscape)\n * other                           : Desktop\n */\n\n/*\n * Root Custom properties.\n */\n:root",
+    [
+      0
+    ]
+  ],
+  [
+    "not all,not all",
+    [
+      0,
+      1
+    ]
+  ],
+  [
+    "all and (max-width:768px) and (min-w) */\n\n.am-collapse",
+    [
+      0
+    ]
+  ],
+  [
+    "queries below */\r\n\r\n.ui-mobile, .ui-mobile body",
+    [
+      0,
+      1
+    ]
+  ],
+  [
+    "only screen and (max-width: 979px) and (min-width: 768px)\n.headline",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and (max-width: 979px) and (min-width: 768px)\n.card",
+    [
+      0
+    ]
+  ],
+  [
+    "(max-width:800px",
+    [
+      0
+    ]
+  ],
+  [
+    "overriding - swyx */\n}\n.prose li > ul",
+    [
+      0
+    ]
+  ],
+  [
+    "overriding - swyx */\n}\n\n.prose pre.prism-code",
+    [
+      0
+    ]
+  ],
+  [
+    "******************/\n@media (max-width:979px)",
+    [
+      0
+    ]
+  ],
+  [
+    "as of yet */\n  --breakpoint-sm: 550px",
+    [
+      0
+    ]
+  ],
+  [
+    "screen\\0 and (min-width:1025px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen\\0 and (min-width:1400px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen\\0 and (min-width:769px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen\\0 and (min-width:769px) and (max-width:1024px)",
+    [
+      0
+    ]
+  ],
+  [
+    "screen\\0 and (max-width:768px)",
+    [
+      0
+    ]
+  ],
+  [
+    "not all, (min-resolution: 2dppx)",
+    [
+      0
+    ]
+  ],
+  [
+    "only screen and max-device-width 480px",
+    [
+      0
+    ]
+  ],
+  [
+    "queries\n*/\n.modal.large",
+    [
+      0
+    ]
+  ],
+  [
+    "and (max-width: 800px)",
+    [
+      0
+    ]
+  ],
+  [
+    "NOT all",
+    [
+      0
+    ]
+  ]
+]

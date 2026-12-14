@@ -1,13 +1,15 @@
+import { deepStrictEqual, strictEqual } from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { isParserError, parseMediaQueryList } from "./index.js";
+import { test } from "node:test";
+import { isParserError, parseMediaQueryList } from "./index.ts";
 
 test("parseMediaQueryList", () => {
   const testQueryListStrings: string[] = JSON.parse(
-    fs.readFileSync(path.join(process.cwd(), "lib/__fixtures__/raw.json"), "utf8"),
+    fs.readFileSync(path.join(process.cwd(), "src/__fixtures__/raw.json"), "utf8"),
   );
   const errorsMap: [string, number[]][] = JSON.parse(
-    fs.readFileSync(path.join(process.cwd(), "lib/__fixtures__/errors.json"), "utf8"),
+    fs.readFileSync(path.join(process.cwd(), "src/__fixtures__/errors.json"), "utf8"),
   );
 
   const shouldBeErrorSet = new Set([
@@ -30,7 +32,7 @@ test("parseMediaQueryList", () => {
 
   for (const testQueryList of testQueryListStrings) {
     const mql = parseMediaQueryList(testQueryList);
-    expect(isParserError(mql)).toBe(shouldBeErrorSet.has(testQueryList));
+    strictEqual(isParserError(mql), shouldBeErrorSet.has(testQueryList));
     if (!isParserError(mql)) {
       const neverQueries: number[] = [];
       for (const [i, mq] of mql.nodes.entries()) {
@@ -38,7 +40,7 @@ test("parseMediaQueryList", () => {
           neverQueries.push(i);
         }
       }
-      expect(neverQueries).toEqual(mqlErrorIndexMap.get(testQueryList) ?? []);
+      deepStrictEqual(neverQueries, mqlErrorIndexMap.get(testQueryList) ?? []);
     }
   }
 });

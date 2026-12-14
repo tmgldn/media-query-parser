@@ -1,4 +1,4 @@
-import { Simplify } from "./internals.js";
+import type { Simplify } from "./internals.ts";
 
 // Lexer
 
@@ -102,10 +102,7 @@ export type QueryNode = Simplify<
 >;
 /** https://www.w3.org/TR/2021/WD-mediaqueries-5-20211218/#typedef-media-feature */
 export type FeatureNode =
-  | BooleanFeatureNode
-  | PlainFeatureNode
-  | SingleRangeFeatureNode
-  | DoubleRangeFeatureNode;
+  BooleanFeatureNode | PlainFeatureNode | SingleRangeFeatureNode | DoubleRangeFeatureNode;
 /** https://www.w3.org/TR/2021/WD-mediaqueries-5-20211218/#typedef-mf-boolean */
 export type BooleanFeatureNode = Simplify<
   { _t: "feature"; context: "boolean"; feature: string } & FileRange

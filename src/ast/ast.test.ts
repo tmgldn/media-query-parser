@@ -1,16 +1,21 @@
-import { lexer } from "../lexer/lexer.js";
-import { ParserToken } from "../utils.js";
-import { matchQueryList } from "./ast.js";
+import { deepStrictEqual, notStrictEqual, strictEqual } from "node:assert/strict";
+import { test } from "node:test";
+import { lexer } from "../lexer/lexer.ts";
+import type { ParserToken } from "../utils.ts";
+import { matchQueryList, splitMediaQueryList } from "./ast.ts";
 
 const expectValid = (mq: string) => {
-  expect(matchQueryList(lexer(mq) as ParserToken[]).nodes[0]).not.toBe(undefined);
+  notStrictEqual(matchQueryList(lexer(mq) as ParserToken[]).nodes[0], undefined);
 };
 const expectInvalid = (mq: string) => {
-  expect(matchQueryList(lexer(mq) as ParserToken[]).nodes[0]).toBe(undefined);
+  strictEqual(matchQueryList(lexer(mq) as ParserToken[]).nodes[0], undefined);
 };
 const expectAll = (mq: string, expected: boolean[]) => {
   const tokens = lexer(mq) as ParserToken[];
-  expect(matchQueryList(tokens).nodes.map((query) => query !== undefined)).toEqual(expected);
+  deepStrictEqual(
+    matchQueryList(tokens).nodes.map((query) => query !== undefined),
+    expected,
+  );
 };
 
 test("matchQueryList", async () => {
@@ -19,7 +24,8 @@ test("matchQueryList", async () => {
   expectAll("", [true]);
   expectValid(``);
   expectValid(`screen and ((hover) or (color))`);
-  expectInvalid(`screen and ((color) not (hover))`);
+  // the outer parens form a general-enclosed, which is syntactically valid
+  expectValid(`screen and ((color) not (hover))`);
   expectValid(`only tty`);
   expectValid(`not tty`);
   expectInvalid(`not`);
@@ -34,25 +40,29 @@ test("matchQueryList", async () => {
   expectInvalid(`not print and`);
   expectInvalid(`(monochrome) | (hover)`);
   expectInvalid(`*`);
-  expectInvalid(`(100px < width > 100px)`);
-  expectInvalid(`(100px width)`);
+  // mixed < and > is not a valid range, so this is a general-enclosed instead
+  expectValid(`(100px < width > 100px)`);
+  // two values without a comparison form a general-enclosed, which is syntactically valid
+  expectValid(`(100px width)`);
   expectValid(`(200px >= width >= 100px)`);
   expectValid(`(200px = width)`);
   expectValid(`(width >= 200px)`);
-  expectInvalid(`(1px @ width)`);
-  expectInvalid(`(# < width < 3)`);
-  expectInvalid(`(1px = width < 1)`);
+  // these fail feature/range matching but are balanced parens, so they are
+  // syntactically valid general-enclosed queries (which evaluate false)
+  expectValid(`(1px @ width)`);
+  expectValid(`(# < width < 3)`);
+  expectValid(`(1px = width < 1)`);
   expectValid(`(width = 1px)`);
   expectValid(`(1px = width)`);
-  expectInvalid(`(1px < width = infinite)`);
-  expectInvalid(`(1px < width : infinite)`);
-  expectInvalid(`(1px < width : )`);
-  expectInvalid(`(1px < < 2px)`);
-  expectInvalid(`(infinity < width < infinity)`);
-  expectInvalid(`(infinite < width < infinity)`);
-  expectInvalid(`(infinity < width < infinite)`);
-  expectInvalid(`(infinite < width < infinite)`);
-  expectInvalid(`(infinite < width < infinite any)`);
+  expectValid(`(1px < width = infinite)`);
+  expectValid(`(1px < width : infinite)`);
+  expectValid(`(1px < width : )`);
+  expectValid(`(1px < < 2px)`);
+  expectValid(`(infinity < width < infinity)`);
+  expectValid(`(infinite < width < infinity)`);
+  expectValid(`(infinity < width < infinite)`);
+  expectValid(`(infinite < width < infinite)`);
+  expectValid(`(infinite < width < infinite any)`);
 });
 
 test("matchQuery", async () => {
@@ -63,7 +73,8 @@ test("matchQuery", async () => {
   expectAll(`not print, screen, (max-width: 1000px)`, [true, true, true]);
   expectAll(`all,, all`, [true, false, true]);
   expectAll(`,all, all`, [false, true, true]);
-  expectAll(`(all, all), all`, [false, true]);
+  // "(all, all)" is a valid general-enclosed (the inner comma does not split the list)
+  expectAll(`(all, all), all`, [true, true]);
   expectAll(`((min-width: -100px)`, [false]);
   expectAll(`(min-width: -100px)`, [true]);
   expectAll(`(max-width:1199.98px)`, [true]);
@@ -113,4 +124,18 @@ test("reserved media type keywords", async () => {
   // keywords are fine as feature names
   expectValid(`(layer)`);
   expectValid(`(not: 10px)`);
+});
+
+test("splitMediaQueryList brace handling", () => {
+  // the lexer errors on "{", so brace tokens are only reachable via direct calls
+  const tokens = [
+    { _t: "(", start: 0, end: 0, isAfterSpace: false },
+    { _t: "{", start: 1, end: 1, isAfterSpace: false },
+    { _t: "}", start: 2, end: 2, isAfterSpace: false },
+    { _t: ")", start: 3, end: 3, isAfterSpace: false },
+  ] as unknown as ParserToken[];
+  deepStrictEqual(
+    splitMediaQueryList(tokens).map((group) => group.length),
+    [4],
+  );
 });

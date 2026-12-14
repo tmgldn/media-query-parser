@@ -1,21 +1,21 @@
-import {
+import type {
+  BooleanFeatureNode,
+  ConditionNode,
+  ConditionWithoutOrNode,
+  DimensionNode,
+  DoubleRangeFeatureNode,
+  FeatureNode,
+  IdentNode,
+  InParensNode,
+  NumberNode,
+  PlainFeatureNode,
   QueryListNode,
   QueryNode,
-  ConditionNode,
-  FeatureNode,
-  BooleanFeatureNode,
-  PlainFeatureNode,
-  ValueNode,
-  RatioNode,
-  IdentNode,
-  NumberNode,
-  ConditionWithoutOrNode,
-  InParensNode,
-  DimensionNode,
   RangeFeatureNode,
-  DoubleRangeFeatureNode,
+  RatioNode,
   SingleRangeFeatureNode,
-} from "../utils.js";
+  ValueNode,
+} from "../utils.ts";
 
 export const generateQueryList = (queryList: QueryListNode): string =>
   queryList.nodes.map((q) => (q ? generateQuery(q) : "not all")).join(", ");

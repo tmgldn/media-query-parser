@@ -1,33 +1,40 @@
-import { matchCondition, matchFeature, matchQueryList } from "../ast/ast.js";
-import { generateCondition, generateFeature, generateQueryList } from "../generator/generator.js";
-import { lexer } from "../lexer/lexer.js";
-import { ParserToken } from "../utils.js";
+import { deepStrictEqual, strictEqual } from "node:assert/strict";
+import { test } from "node:test";
+import { matchCondition, matchFeature, matchQueryList } from "../ast/ast.ts";
+import {
+  generateCondition,
+  generateFeature,
+  generateQuery,
+  generateQueryList,
+} from "../generator/generator.ts";
+import { lexer } from "../lexer/lexer.ts";
+import type { ConditionNode, ParserToken, QueryNode } from "../utils.ts";
 
 const expectIdentity = (str: string) => {
   const ast = matchQueryList(lexer(str) as ParserToken[]);
-  expect(generateQueryList(ast)).toBe(str);
+  strictEqual(generateQueryList(ast), str);
 };
 const expectToBecome = (input: string, output: string) => {
   const ast = matchQueryList(lexer(input) as ParserToken[]);
-  expect(generateQueryList(ast)).toBe(output);
+  strictEqual(generateQueryList(ast), output);
 };
 
 test("ensure generator regenerates same query", () => {
   const a = matchFeature(lexer("(width:100px)") as ParserToken[])?.t;
   if (a) {
-    expect(generateFeature(a)).toEqual("(width: 100px)");
+    deepStrictEqual(generateFeature(a), "(width: 100px)");
   }
   const b = matchCondition(lexer("(width:100px)") as ParserToken[])?.t;
   if (b) {
-    expect(generateCondition(b)).toEqual("(width: 100px)");
+    deepStrictEqual(generateCondition(b), "(width: 100px)");
   }
   const c = matchCondition(lexer("(width:100px) and (orientation)") as ParserToken[])?.t;
   if (c) {
-    expect(generateCondition(c)).toEqual("(width: 100px) and (orientation)");
+    deepStrictEqual(generateCondition(c), "(width: 100px) and (orientation)");
   }
   const d = matchCondition(lexer("((width:100px) and (orientation))") as ParserToken[])?.t;
   if (d) {
-    expect(generateCondition(d)).toEqual("((width: 100px) and (orientation))");
+    deepStrictEqual(generateCondition(d), "((width: 100px) and (orientation))");
   }
 
   expectIdentity(`screen and (100px <= width <= 200px)`);
@@ -66,4 +73,19 @@ test("ensure generator regenerates same query", () => {
   expectIdentity(`not (hover)`);
   expectIdentity(`not ((hover) or (color))`);
   expectIdentity(`not ((color) and (hover) and (min-width: 1px))`);
+});
+
+test("generator defensive branches", () => {
+  // a query node without prefix/type/condition generates "all"
+  strictEqual(generateQuery({ _t: "query", start: 0, end: 0 } as unknown as QueryNode), "all");
+  // a condition node without nodes generates an empty string
+  strictEqual(
+    generateCondition({ _t: "condition", op: "and", nodes: undefined } as unknown as ConditionNode),
+    "",
+  );
+  // a general-enclosed node in a query generates a placeholder
+  strictEqual(
+    generateQueryList(matchQueryList(lexer("(foo[bar])") as ParserToken[])),
+    "(general enclosed)",
+  );
 });

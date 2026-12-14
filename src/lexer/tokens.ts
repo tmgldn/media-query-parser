@@ -1,4 +1,4 @@
-import { LexerToken, ParserError } from "../utils.js";
+import type { LexerToken, ParserError } from "../utils.ts";
 
 const TAB_CODEPOINT = 0x00_09;
 const NEWLINE_CODEPOINT = 0x00_0a;
@@ -240,7 +240,6 @@ export const codepointsToTokens = (codepoints: number[], index = 0): LexerToken[
             end: index,
           });
         }
-        continue;
       }
     } else if (c === COLON_CODEPOINT) {
       tokens.push({ _t: "colon", start, end: index });

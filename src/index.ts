@@ -1,21 +1,39 @@
-import { matchCondition, matchFeature, matchQuery, matchQueryList } from "./ast/ast.js";
+/**
+ * media-query-parser: parse CSS media queries (spec-compliant).
+ *
+ * Create a JS object from a CSS media query list, and a CSS media query list
+ * from a JS object. Invalid queries come back as a ParserError.
+ *
+ * @example
+ *
+ * ```ts
+ * import { parseMediaQuery, isParserError } from "media-query-parser";
+ *
+ * const mq = parseMediaQuery("screen and (min-width: 768px)");
+ * console.log(isParserError(mq) ? mq : stringify(mq));
+ * // > screen and (min-width: 768px)
+ * ```
+ *
+ * @license MIT
+ */
+import { matchCondition, matchFeature, matchQuery, matchQueryList } from "./ast/ast.ts";
 import {
-  generateQueryList,
-  generateQuery,
   generateCondition,
   generateFeature,
+  generateQuery,
+  generateQueryList,
   generateValue,
-} from "./generator/generator.js";
-import { lexer } from "./lexer/lexer.js";
+} from "./generator/generator.ts";
+import { lexer } from "./lexer/lexer.ts";
 import {
-  ConditionNode,
-  FeatureNode,
-  ParserError,
-  QueryListNode,
-  QueryNode,
-  ValueNode,
+  type ConditionNode,
+  type FeatureNode,
   isParserError,
-} from "./utils.js";
+  type ParserError,
+  type QueryListNode,
+  type QueryNode,
+  type ValueNode,
+} from "./utils.ts";
 
 /**
  * creates an AST from a **media-query-list** string; parses comma-separated media queries correctly
@@ -250,4 +268,4 @@ export const stringify = (
   }
 };
 
-export * from "./utils.js";
+export * from "./utils.ts";
