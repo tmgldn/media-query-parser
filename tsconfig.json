@@ -1,26 +1,7 @@
 {
+  "extends": "lib-easy/tsconfig.json",
+  "include": ["src/**/*.ts"],
   "compilerOptions": {
-    "target": "ES2019",
-    "lib": ["ES2020"],
-    "module": "NodeNext",
-    "resolveJsonModule": true,
-    "declaration": true,
-    "declarationMap": false,
-    "sourceMap": false,
-    "isolatedModules": true,
-    "esModuleInterop": true,
-    "allowJs": true,
-    "checkJs": true,
-    "strict": true,
-    "skipLibCheck": true,
-    "noEmit": true,
-    "outDir": "dist/esm"
-  },
-  "include": [
-    ".eslintrc.cjs",
-    ".scripts/jestResolver.cjs",
-    "typings.d.ts",
-    "lib/**/*",
-    ".scripts/**/*"
-  ]
+    "rootDir": "src"
+  }
 }

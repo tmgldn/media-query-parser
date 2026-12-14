@@ -12,3 +12,6 @@ dist
 /coverage
 !.scripts
 tsconfig.tmp.json
+
+# macOS
+.DS_Store

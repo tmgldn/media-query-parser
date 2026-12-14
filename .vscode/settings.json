@@ -1,15 +1,6 @@
 {
   "editor.formatOnSave": true,
-  "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": "explicit"
-  },
-  "prettier.prettierPath": "node_modules/prettier",
-  "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "explorer.fileNesting.enabled": false,
-  "explorer.fileNesting.expand": true,
+  "editor.defaultFormatter": "biomejs.biome",
   "editor.tabSize": 2,
-  "files.exclude": {
-    "**/.eslintcache": true
-  },
   "editor.rulers": [100]
 }

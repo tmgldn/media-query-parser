@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "extends": ["lib-easy/biome.json"],
+  "files": {
+    "includes": [
+      "!node_modules",
+      "!dist",
+      "!coverage",
+      "!docs",
+      "!package-lock.json",
+      "!logs",
+      "!src/__fixtures__/*.json"
+    ]
+  }
+}
