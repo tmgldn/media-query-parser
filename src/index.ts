@@ -1,4 +1,4 @@
-/**
+/**!
  * media-query-parser: parse CSS media queries (spec-compliant).
  *
  * Create a JS object from a CSS media query list, and a CSS media query list
@@ -14,7 +14,7 @@
  * // > screen and (min-width: 768px)
  * ```
  *
- * @license MIT
+ * Tom Golden <oss@tmgldn.com> (https://tmgldn.com) | @license MIT
  */
 import { matchCondition, matchFeature, matchQuery, matchQueryList } from "./ast/ast.ts";
 import {
@@ -43,7 +43,7 @@ import {
  *
  * - _an invalid media-query child **does not** make the media-query-list invalid_
  *  - each invalid media query child is replaced with undefined
- * - can **return** a ParserError (e.g. when there is a CSS syntax error, like an invalid string)
+ * - can **return** a ParserError (e.g. CSS syntax error, such as an unterminated string)
  *
  * @example
  * ```ts

@@ -1,4 +1,4 @@
-/**! media-query-parser | Tom Golden <oss@tom.bio> (https://tom.bio) | @license MIT  */
+/**! media-query-parser | Tom Golden <oss@tmgldn.com> (https://tmgldn.com) | @license MIT  */
 import { ConditionNode, FeatureNode, ParserError, QueryListNode, QueryNode, ValueNode } from "./utils.js";
 /**
  * creates an AST from a **media-query-list** string; parses comma-separated media queries correctly
@@ -7,7 +7,7 @@ import { ConditionNode, FeatureNode, ParserError, QueryListNode, QueryNode, Valu
  *
  * - _an invalid media-query child **does not** make the media-query-list invalid_
  *  - each invalid media query child is replaced with undefined
- * - can **return** a ParserError (e.g. when there is a CSS syntax error, like an invalid string)
+ * - can **return** a ParserError (e.g. an unterminated string is a CSS syntax error)
  *
  * @example
  * ```ts
