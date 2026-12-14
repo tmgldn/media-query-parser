@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "target": "ES2019",
-    "lib": ["ES2020"],
+    "lib": ["es2019"],
     "module": "NodeNext",
     "resolveJsonModule": true,
     "declaration": true,

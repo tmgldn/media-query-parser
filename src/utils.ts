@@ -220,3 +220,24 @@ export type ParserError = { _errid: ParserErrId; start: number; end: number; chi
 export const isParserError = (value: unknown): value is ParserError => {
   return typeof value === "object" && value !== null && "_errid" in value;
 };
+
+/**
+ * array index accessor with support for negative indices, equivalent to `Array.prototype.at`
+ *
+ * a standalone function rather than a polyfill, so that the CommonJS build can support runtimes
+ * that predate `Array.prototype.at`
+ *
+ * @example
+ *
+ * ```ts
+ * at([1, 2, 3], -1); // 3
+ * at([1, 2, 3], 5); // undefined
+ * ```
+ */
+export const at = <T>(arr: ArrayLike<T>, index: number): T | undefined => {
+  if (index >= 0) {
+    return index < arr.length ? arr[index] : undefined;
+  }
+  const fromEnd = arr.length + index;
+  return fromEnd >= 0 ? arr[fromEnd] : undefined;
+};

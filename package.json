@@ -45,10 +45,11 @@
     "lint": "le lint",
     "fix": "le fix",
     "build": "le build",
-    "build:cjs-compat": "tsc -p tsconfig.cjs.json && echo '{ \"type\": \"commonjs\" }' > dist/cjs/package.json",
     "prebuild": "npm run build:cjs-compat",
-    "checkBuild": "npm run build:cjs-compat && node checkDist.mjs",
-    "prepublishOnly": "le prePublish"
+    "checkBuild": "npm run build:cjs-compat && node checkDist.mjs && npm run build:docs",
+    "prepublishOnly": "le prePublish",
+    "build:cjs-compat": "tsc -p tsconfig.cjs.json && find dist/cjs -name '*.d.ts' -exec sed -i 's/\\.ts\"/\\.js\"/g' {} + && echo '{ \"type\": \"commonjs\" }' > dist/cjs/package.json",
+    "build:docs": "bunx --yes typedoc@0.28.20"
   },
   "devDependencies": {
     "lib-easy": "^0.6.0",

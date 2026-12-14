@@ -1,4 +1,5 @@
 import type { LexerToken, ParserError } from "../utils.ts";
+import { at } from "../utils.ts";
 
 const TAB_CODEPOINT = 0x00_09;
 const NEWLINE_CODEPOINT = 0x00_0a;
@@ -43,25 +44,25 @@ export const codepointsToTokens = (codepoints: number[], index = 0): LexerToken[
   const tokens: LexerToken[] = [];
 
   for (; index < codepoints.length; index += 1) {
-    const c = codepoints.at(index) as number;
+    const c = at(codepoints, index) as number;
     const start = index;
 
-    if (c === FORWARD_SLASH_CODEPOINT && codepoints.at(index + 1) === ASTERISK_CODEPOINT) {
+    if (c === FORWARD_SLASH_CODEPOINT && at(codepoints, index + 1) === ASTERISK_CODEPOINT) {
       index += 2;
-      for (let cc = codepoints.at(index); cc !== undefined; cc = codepoints.at(++index)) {
-        if (cc === ASTERISK_CODEPOINT && codepoints.at(index + 1) === FORWARD_SLASH_CODEPOINT) {
+      for (let cc = at(codepoints, index); cc !== undefined; cc = at(codepoints, ++index)) {
+        if (cc === ASTERISK_CODEPOINT && at(codepoints, index + 1) === FORWARD_SLASH_CODEPOINT) {
           index += 1;
           break;
         }
       }
     } else if (c === TAB_CODEPOINT || c === SPACE_CODEPOINT || c === NEWLINE_CODEPOINT) {
-      let c = codepoints.at(++index);
+      let c = at(codepoints, ++index);
       while (c === TAB_CODEPOINT || c === SPACE_CODEPOINT || c === NEWLINE_CODEPOINT) {
-        c = codepoints.at(++index);
+        c = at(codepoints, ++index);
       }
       index -= 1;
 
-      const prevToken = tokens.at(-1);
+      const prevToken = at(tokens, -1);
       if (prevToken?._t === "whitespace") {
         tokens.pop();
         tokens.push({ _t: "whitespace", start: prevToken.start, end: index });
@@ -79,7 +80,7 @@ export const codepointsToTokens = (codepoints: number[], index = 0): LexerToken[
     } else if (c === HASH_CODEPOINT) {
       // if hash
       if (index + 1 < codepoints.length) {
-        const cc = codepoints.at(index + 1) as number;
+        const cc = at(codepoints, index + 1) as number;
 
         if (
           cc === UNDERSCORE_CODEPOINT ||
@@ -89,7 +90,7 @@ export const codepointsToTokens = (codepoints: number[], index = 0): LexerToken[
           (cc >= ZERO_CODEPOINT && cc <= NINE_CODEPOINT) ||
           (cc === BACKSLASH_CODEPOINT &&
             index + 2 < codepoints.length &&
-            codepoints.at(index + 2) !== NEWLINE_CODEPOINT)
+            at(codepoints, index + 2) !== NEWLINE_CODEPOINT)
         ) {
           const flag: "id" | "unrestricted" = wouldStartIdentifier(codepoints, index + 1)
             ? "id"
@@ -189,8 +190,8 @@ export const codepointsToTokens = (codepoints: number[], index = 0): LexerToken[
       }
       // if CDC
       if (index + 2 < codepoints.length) {
-        const cc = codepoints.at(index + 1);
-        const ccc = codepoints.at(index + 2);
+        const cc = at(codepoints, index + 1);
+        const ccc = at(codepoints, index + 2);
         if (cc === HYPHEN_CODEPOINT && ccc === RIGHT_ANGLE_CODEPOINT) {
           index += 2;
           tokens.push({ _t: "CDC", start, end: index });
@@ -248,9 +249,9 @@ export const codepointsToTokens = (codepoints: number[], index = 0): LexerToken[
     } else if (c === LEFT_ANGLE_CODEPOINT) {
       // if CDO
       if (index + 3 < codepoints.length) {
-        const cc = codepoints.at(index + 1);
-        const ccc = codepoints.at(index + 2);
-        const cccc = codepoints.at(index + 3);
+        const cc = at(codepoints, index + 1);
+        const ccc = at(codepoints, index + 2);
+        const cccc = at(codepoints, index + 3);
         if (cc === EXCLAMATION_CODEPOINT && ccc === HYPHEN_CODEPOINT && cccc === HYPHEN_CODEPOINT) {
           index += 3;
           tokens.push({ _t: "CDO", start, end: index });
@@ -322,7 +323,7 @@ export const codepointsToTokens = (codepoints: number[], index = 0): LexerToken[
       c >= FIRST_NON_ASCII_CODEPOINT ||
       c === BACKSLASH_CODEPOINT
     ) {
-      // const cc = codepoints.at(index + 1);
+      // const cc = at(codepoints, index + 1);
       // if (c === BACKSLASH_CODEPOINT && (cc === undefined || cc === NEWLINE_CODEPOINT)) {
       //   tokens.push({ type: "delim", value: c, start, end: index });
       // } else {
@@ -345,10 +346,10 @@ export const codepointsToTokens = (codepoints: number[], index = 0): LexerToken[
 
 export const consumeString = (codepoints: number[], index: number): [number, string] | null => {
   if (codepoints.length <= index + 1) return null;
-  const c = codepoints.at(index);
+  const c = at(codepoints, index);
   const stringCodepoints: number[] = [];
   for (let i = index + 1; i < codepoints.length; i += 1) {
-    const codepoint = codepoints.at(i) as number;
+    const codepoint = at(codepoints, i) as number;
     if (codepoint === c) {
       // " end string
       return [i, String.fromCodePoint(...stringCodepoints)];
@@ -371,10 +372,10 @@ export const consumeString = (codepoints: number[], index: number): [number, str
 };
 
 export const wouldStartIdentifier = (codepoints: number[], index: number): boolean => {
-  const c = codepoints.at(index);
+  const c = at(codepoints, index);
   if (c === undefined) return false;
   if (c === HYPHEN_CODEPOINT) {
-    const cc = codepoints.at(index + 1);
+    const cc = at(codepoints, index + 1);
     if (cc === undefined) return false;
     if (
       cc === HYPHEN_CODEPOINT ||
@@ -386,7 +387,7 @@ export const wouldStartIdentifier = (codepoints: number[], index: number): boole
       return true;
     } else if (cc === BACKSLASH_CODEPOINT) {
       if (codepoints.length <= index + 2) return false;
-      const ccc = codepoints.at(index + 2);
+      const ccc = at(codepoints, index + 2);
       return ccc !== NEWLINE_CODEPOINT;
     } else {
       return false;
@@ -402,7 +403,7 @@ export const wouldStartIdentifier = (codepoints: number[], index: number): boole
   } else if (c === BACKSLASH_CODEPOINT) {
     // \
     if (codepoints.length <= index + 1) return false;
-    const cc = codepoints.at(index + 1);
+    const cc = at(codepoints, index + 1);
     return cc !== NEWLINE_CODEPOINT;
   } else {
     return false;
@@ -411,9 +412,9 @@ export const wouldStartIdentifier = (codepoints: number[], index: number): boole
 
 export const consumeEscape = (codepoints: number[], index: number): [number, number] | null => {
   if (codepoints.length <= index + 1) return null;
-  if (codepoints.at(index) !== BACKSLASH_CODEPOINT) return null;
+  if (at(codepoints, index) !== BACKSLASH_CODEPOINT) return null;
 
-  const cc = codepoints.at(index + 1) as number;
+  const cc = at(codepoints, index + 1) as number;
   if (cc === NEWLINE_CODEPOINT) {
     return null;
   } else if (
@@ -425,7 +426,7 @@ export const consumeEscape = (codepoints: number[], index: number): [number, num
     const min = Math.min(index + 7, codepoints.length);
     let i = index + 2;
     for (; i < min; i += 1) {
-      const ccc = codepoints.at(i) as number;
+      const ccc = at(codepoints, i) as number;
       if (
         (ccc >= ZERO_CODEPOINT && ccc <= NINE_CODEPOINT) ||
         (ccc >= UPPER_A_CODEPOINT && ccc <= UPPER_F_CODEPOINT) ||
@@ -437,7 +438,7 @@ export const consumeEscape = (codepoints: number[], index: number): [number, num
       }
     }
     if (i < codepoints.length) {
-      const cccc = codepoints.at(i);
+      const cccc = at(codepoints, i);
       if (cccc === TAB_CODEPOINT || cccc === SPACE_CODEPOINT || cccc === NEWLINE_CODEPOINT) {
         i += 1;
       }
@@ -473,7 +474,7 @@ export const consumeNumeric = (
 
   if (
     numberEndIndex + 1 < codepoints.length &&
-    codepoints.at(numberEndIndex + 1) === PERCENTAGE_CODEPOINT
+    at(codepoints, numberEndIndex + 1) === PERCENTAGE_CODEPOINT
   ) {
     return [numberEndIndex + 1, ["percentage", numberValue]];
   }
@@ -485,7 +486,7 @@ export const consumeNumber = (
   codepoints: number[],
   index: number,
 ): [number, number, "integer" | "number"] | null => {
-  const c = codepoints.at(index);
+  const c = at(codepoints, index);
   if (c === undefined) return null;
 
   let flag: "integer" | "number" = "integer";
@@ -496,7 +497,7 @@ export const consumeNumber = (
     if (c === HYPHEN_CODEPOINT) numberChars.push(HYPHEN_CODEPOINT);
   }
   while (index < codepoints.length) {
-    const cc = codepoints.at(index) as number;
+    const cc = at(codepoints, index) as number;
     if (cc >= ZERO_CODEPOINT && cc <= NINE_CODEPOINT) {
       numberChars.push(cc);
       index += 1;
@@ -506,8 +507,8 @@ export const consumeNumber = (
   }
 
   if (index + 1 < codepoints.length) {
-    const cc = codepoints.at(index) as number;
-    const ccc = codepoints.at(index + 1) as number;
+    const cc = at(codepoints, index) as number;
+    const ccc = at(codepoints, index + 1) as number;
 
     if (cc === DOT_CODEPOINT && ccc >= ZERO_CODEPOINT && ccc <= NINE_CODEPOINT) {
       numberChars.push(cc, ccc);
@@ -515,7 +516,7 @@ export const consumeNumber = (
       index += 2;
 
       while (index < codepoints.length) {
-        const cccc = codepoints.at(index) as number;
+        const cccc = at(codepoints, index) as number;
         if (cccc >= ZERO_CODEPOINT && cccc <= NINE_CODEPOINT) {
           numberChars.push(cccc);
           index += 1;
@@ -527,9 +528,9 @@ export const consumeNumber = (
   }
 
   if (index + 1 < codepoints.length) {
-    const cc = codepoints.at(index) as number;
-    const ccc = codepoints.at(index + 1) as number;
-    const cccc = codepoints.at(index + 2);
+    const cc = at(codepoints, index) as number;
+    const ccc = at(codepoints, index + 1) as number;
+    const cccc = at(codepoints, index + 2);
 
     // e or E
     if (cc === UPPER_E_CODEPOINT || cc === LOWER_E_CODEPOINT) {
@@ -556,7 +557,7 @@ export const consumeNumber = (
       if (isValidExponent) {
         flag = "number";
         while (index < codepoints.length) {
-          const ccccc = codepoints.at(index) as number;
+          const ccccc = at(codepoints, index) as number;
           if (ccccc >= ZERO_CODEPOINT && ccccc <= NINE_CODEPOINT) {
             numberChars.push(ccccc);
             index += 1;
@@ -588,9 +589,9 @@ export const consumeIdentUnsafe = (
 
   const identChars: number[] = [];
   for (
-    let c = codepoints.at(index) as number;
+    let c = at(codepoints, index) as number;
     index < codepoints.length;
-    c = codepoints.at(++index) as number
+    c = at(codepoints, ++index) as number
   ) {
     if (
       c === HYPHEN_CODEPOINT ||
@@ -622,13 +623,13 @@ export const consumeIdent = (codepoints: number[], index: number): [number, stri
 };
 
 export const consumeUrl = (codepoints: number[], index: number): [number, string] | null => {
-  let codepoint = codepoints.at(index);
+  let codepoint = at(codepoints, index);
   while (
     codepoint === TAB_CODEPOINT ||
     codepoint === SPACE_CODEPOINT ||
     codepoint === NEWLINE_CODEPOINT
   ) {
-    codepoint = codepoints.at(++index);
+    codepoint = at(codepoints, ++index);
   }
 
   const urlChars: number[] = [];
@@ -658,7 +659,7 @@ export const consumeUrl = (codepoints: number[], index: number): [number, string
       if (hasFinishedWord) return null;
       urlChars.push(codepoint as number);
     }
-    codepoint = codepoints.at(++index);
+    codepoint = at(codepoints, ++index);
   }
   return null;
 };
@@ -673,10 +674,10 @@ export const consumeIdentLike = (
   const [lastIndex, value] = result;
   if (value.toLowerCase() === "url") {
     if (codepoints.length > lastIndex + 1) {
-      const cc = codepoints.at(lastIndex + 1);
+      const cc = at(codepoints, lastIndex + 1);
       if (cc === LEFT_PAREN_CODEPOINT) {
         for (let offset = 2; lastIndex + offset < codepoints.length; offset += 1) {
-          const ccc = codepoints.at(lastIndex + offset);
+          const ccc = at(codepoints, lastIndex + offset);
           if (ccc === DOUBLE_QUOTE_CODEPOINT || ccc === SINGLE_QUOTE_CODEPOINT) {
             return [lastIndex + 1, value.toLowerCase(), "function"];
           } else if (
@@ -694,7 +695,7 @@ export const consumeIdentLike = (
       }
     }
   } else if (codepoints.length > lastIndex + 1) {
-    const cc = codepoints.at(lastIndex + 1);
+    const cc = at(codepoints, lastIndex + 1);
     if (cc === LEFT_PAREN_CODEPOINT) {
       return [lastIndex + 1, value.toLowerCase(), "function"];
     }

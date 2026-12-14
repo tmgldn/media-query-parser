@@ -15,12 +15,16 @@ import type {
   SingleRangeFeatureNode,
   ValueNode,
 } from "../utils.ts";
+import { at as atPonyfill } from "../utils.ts";
 
 /**
  * indexes into tokens when a successful match guarantees the token exists
  * (noUncheckedIndexedAccess otherwise types index access as possibly-undefined)
+ *
+ * delegates to the `at` ponyfill from utils, so the CommonJS build can support
+ * runtimes that predate `Array.prototype.at`
  */
-const at = <T>(ts: T[], index: number): T => ts.at(index) as T;
+const at = <T>(ts: T[], index: number): T => atPonyfill(ts, index) as T;
 
 export type Match<T> = { t: T; i: number } | undefined;
 
@@ -31,7 +35,7 @@ const SLASH = "/".codePointAt(0);
 
 type Eq = { t: "eq" };
 const matchEq = (ts: ParserToken[], i = 0): Match<Eq> => {
-  const a = ts.at(i);
+  const a = at(ts, i);
   if (a?._t === "delim" && a.value === EQ) {
     return { t: { t: "eq" }, i: i + 1 };
   }
@@ -39,9 +43,9 @@ const matchEq = (ts: ParserToken[], i = 0): Match<Eq> => {
 
 type Lt = { t: "lt"; isIncl: boolean };
 const matchLt = (ts: ParserToken[], i = 0): Match<Lt> => {
-  const a = ts.at(i);
+  const a = at(ts, i);
   if (a?._t === "delim" && a.value === LT) {
-    const b = ts.at(i + 1);
+    const b = at(ts, i + 1);
     const isIncl = b?._t === "delim" && b.value === EQ && !b.isAfterSpace;
     return { t: { t: "lt", isIncl }, i: i + (isIncl ? 2 : 1) };
   }
@@ -49,9 +53,9 @@ const matchLt = (ts: ParserToken[], i = 0): Match<Lt> => {
 
 type Gt = { t: "gt"; isIncl: boolean };
 const matchGt = (ts: ParserToken[], i = 0): Match<Gt> => {
-  const a = ts.at(i);
+  const a = at(ts, i);
   if (a?._t === "delim" && a.value === GT) {
-    const b = ts.at(i + 1);
+    const b = at(ts, i + 1);
     const isIncl = b?._t === "delim" && b.value === EQ && !b.isAfterSpace;
     return { t: { t: "gt", isIncl }, i: i + (isIncl ? 2 : 1) };
   }
@@ -61,11 +65,11 @@ const matchComparison = (ts: ParserToken[], i = 0): Match<Lt | Gt | Eq> =>
   matchLt(ts, i) ?? matchGt(ts, i) ?? matchEq(ts, i);
 
 const matchRatio = (ts: ParserToken[], i = 0): Match<RatioNode> => {
-  const a = ts.at(i);
+  const a = at(ts, i);
   if (a?._t === "number" && a.value >= 0) {
-    const b = ts.at(i + 1);
+    const b = at(ts, i + 1);
     if (b?._t === "delim" && b.value === SLASH) {
-      const c = ts.at(i + 2);
+      const c = at(ts, i + 2);
       if (c?._t === "number" && c.value >= 0) {
         return {
           t: { _t: "ratio", left: a.value, right: c.value, start: a.start, end: c.end },
@@ -80,7 +84,7 @@ const matchNumericValue = (ts: ParserToken[], i = 0): Match<NumericValueNode> =>
   const a = matchRatio(ts, i);
   if (a) return a;
 
-  const b = ts.at(i);
+  const b = at(ts, i);
   if (b && (b._t === "number" || b._t === "dimension")) {
     const n: NumericValueNode =
       b._t === "number"
@@ -95,7 +99,7 @@ const matchValue = (ts: ParserToken[], i = 0): Match<ValueNode> => {
   const a = matchNumericValue(ts, i);
   if (a) return a;
 
-  const b = ts.at(i);
+  const b = at(ts, i);
   if (b?._t === "ident") {
     return { t: { _t: "ident", value: b.value, start: b.start, end: b.end }, i: i + 1 };
   }
@@ -201,9 +205,9 @@ const matchRange = (
 };
 
 export const matchPlain = (ts: ParserToken[], i = 0): Match<PlainFeatureNode> => {
-  const a = ts.at(i);
+  const a = at(ts, i);
   if (a?._t === "ident") {
-    const b = ts.at(i + 1);
+    const b = at(ts, i + 1);
     if (b?._t === "colon") {
       const c = matchValue(ts, i + 2);
       if (c) {
@@ -224,7 +228,7 @@ export const matchPlain = (ts: ParserToken[], i = 0): Match<PlainFeatureNode> =>
 };
 
 export const matchBoolean = (ts: ParserToken[], i = 0): Match<BooleanFeatureNode> => {
-  const a = ts.at(i);
+  const a = at(ts, i);
   if (a?._t === "ident") {
     return {
       t: { _t: "feature", context: "boolean", feature: a.value, start: a.start, end: a.end },
@@ -234,11 +238,11 @@ export const matchBoolean = (ts: ParserToken[], i = 0): Match<BooleanFeatureNode
 };
 
 export const matchFeature = (ts: ParserToken[], i = 0): Match<FeatureNode> => {
-  const a = ts.at(i);
+  const a = at(ts, i);
   if (a?._t === "(") {
     const b = matchPlain(ts, i + 1) ?? matchRange(ts, i + 1) ?? matchBoolean(ts, i + 1);
     if (b) {
-      const c = ts.at(b.i);
+      const c = at(ts, b.i);
       if (c?._t === ")") {
         return { t: b.t, i: b.i + 1 };
       }
@@ -246,11 +250,11 @@ export const matchFeature = (ts: ParserToken[], i = 0): Match<FeatureNode> => {
   }
 };
 export const matchGeneralEnclosed = (ts: ParserToken[], i = 0): Match<GeneralEnclosedNode> => {
-  const a = ts.at(i);
+  const a = at(ts, i);
   if (a && (a._t === "function" || a._t === "(")) {
     const stack: Array<"(" | "[" | "{"> = ["("];
     let j = i + 1;
-    let b = ts.at(j);
+    let b = at(ts, j);
     cycle: while (b) {
       switch (b._t) {
         case "function":
@@ -264,7 +268,7 @@ export const matchGeneralEnclosed = (ts: ParserToken[], i = 0): Match<GeneralEnc
           break;
         }
         case ")": {
-          if (stack.at(-1) === "(") {
+          if (at(stack, -1) === "(") {
             stack.pop();
           }
           if (stack.length === 0) {
@@ -273,19 +277,19 @@ export const matchGeneralEnclosed = (ts: ParserToken[], i = 0): Match<GeneralEnc
           break;
         }
         case "]": {
-          if (stack.at(-1) === "[") {
+          if (at(stack, -1) === "[") {
             stack.pop();
           }
           break;
         }
         case "}": {
-          if (stack.at(-1) === "{") {
+          if (at(stack, -1) === "{") {
             stack.pop();
           }
           break;
         }
       }
-      b = ts.at(++j);
+      b = at(ts, ++j);
     }
     if (stack.length === 0) {
       return {
@@ -307,11 +311,11 @@ export const matchInParens = (ts: ParserToken[], i = 0): Match<InParensNode> => 
     return { t: { _t: "in-parens", node: a.t }, i: a.i };
   }
 
-  const b = ts.at(i);
+  const b = at(ts, i);
   if (b?._t === "(") {
     const c = matchCondition(ts, i + 1);
     if (c) {
-      const d = ts.at(c.i);
+      const d = at(ts, c.i);
       if (d?._t === ")") {
         return { t: { _t: "in-parens", node: c.t }, i: c.i + 1 };
       }
@@ -325,7 +329,7 @@ export const matchInParens = (ts: ParserToken[], i = 0): Match<InParensNode> => 
 };
 
 export const matchOr = (ts: ParserToken[], i = 0): Match<InParensNode> => {
-  const a = ts.at(i);
+  const a = at(ts, i);
   if (a?._t === "ident" && a.value === "or") {
     const b = matchInParens(ts, i + 1);
     if (b) {
@@ -334,7 +338,7 @@ export const matchOr = (ts: ParserToken[], i = 0): Match<InParensNode> => {
   }
 };
 export const matchAnd = (ts: ParserToken[], i = 0): Match<InParensNode> => {
-  const a = ts.at(i);
+  const a = at(ts, i);
   if (a?._t === "ident" && a.value === "and") {
     const b = matchInParens(ts, i + 1);
     if (b) {
@@ -343,7 +347,7 @@ export const matchAnd = (ts: ParserToken[], i = 0): Match<InParensNode> => {
   }
 };
 export const matchNot = (ts: ParserToken[], i = 0): Match<InParensNode> => {
-  const a = ts.at(i);
+  const a = at(ts, i);
   if (a?._t === "ident" && a.value === "not") {
     const b = matchInParens(ts, i + 1);
     if (b) {
@@ -486,12 +490,12 @@ export const matchQuery = (ts: ParserToken[]): Match<QueryNode> => {
   if (a) {
     return { t: { _t: "query", condition: a.t, start: 0, end: at(ts, a.i - 1).end }, i: a.i };
   } else {
-    const b = ts.at(0);
+    const b = at(ts, 0);
     if (b?._t === "ident") {
       if (b.value === "not" || b.value === "only") {
-        const c = ts.at(1);
+        const c = at(ts, 1);
         if (c?._t === "ident" && !RESERVED_MEDIA_TYPE_KEYWORDS.has(c.value)) {
-          const d = ts.at(2);
+          const d = at(ts, 2);
           if (d?._t === "ident" && d.value === "and") {
             const e = matchConditionWithoutOr(ts, 3);
             if (e) {
@@ -513,7 +517,7 @@ export const matchQuery = (ts: ParserToken[]): Match<QueryNode> => {
       }
 
       if (!RESERVED_MEDIA_TYPE_KEYWORDS.has(b.value)) {
-        const f = ts.at(1);
+        const f = at(ts, 1);
         if (f?._t === "ident" && f.value === "and") {
           const g = matchConditionWithoutOr(ts, 2);
           if (g) {
@@ -574,7 +578,7 @@ export const splitMediaQueryList = (tokens: ParserToken[]): Array<ParserToken[]>
         case ")":
         case "]":
         case "}": {
-          const topOfStack = stack.at(-1);
+          const topOfStack = at(stack, -1);
           if (topOfStack === token._t) {
             stack.pop();
           }

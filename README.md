@@ -110,8 +110,9 @@ npm add media-query-parser
 
 ## Node versions
 
-This library supports `node >=16.6.0` via both `require()` and import. Below that, transpile the
-shipped CommonJS code yourself.
+Via `require()` (CommonJS), this library supports `node >=11.0.0` — the oldest version with the
+global `TextEncoder` it needs. Via `import` (ESM), it supports `node >=16.6.0`. Below those floors,
+transpile the shipped code yourself.
 
 ## Contributing
 

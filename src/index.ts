@@ -26,6 +26,7 @@ import {
 } from "./generator/generator.ts";
 import { lexer } from "./lexer/lexer.ts";
 import {
+  at,
   type ConditionNode,
   type FeatureNode,
   isParserError,
@@ -120,8 +121,8 @@ export const parseMediaQuery = (str: string): QueryNode | ParserError => {
       ? query.t
       : {
           _errid: "INVALID_QUERY",
-          start: tokens.at(0)?.start ?? 0,
-          end: tokens.at(-1)?.end ?? 0,
+          start: at(tokens, 0)?.start ?? 0,
+          end: at(tokens, -1)?.end ?? 0,
         };
   }
 };
@@ -180,8 +181,8 @@ export const parseMediaCondition = (str: string): ConditionNode | ParserError =>
       ? condition.t
       : {
           _errid: "INVALID_CONDITION",
-          start: tokens.at(0)?.start ?? 0,
-          end: tokens.at(-1)?.end ?? 0,
+          start: at(tokens, 0)?.start ?? 0,
+          end: at(tokens, -1)?.end ?? 0,
         };
   }
 };
@@ -212,8 +213,8 @@ export const parseMediaFeature = (str: string): FeatureNode | ParserError => {
       ? feature.t
       : {
           _errid: "INVALID_FEATURE",
-          start: tokens.at(0)?.start ?? 0,
-          end: tokens.at(-1)?.end ?? 0,
+          start: at(tokens, 0)?.start ?? 0,
+          end: at(tokens, -1)?.end ?? 0,
         };
   }
 };

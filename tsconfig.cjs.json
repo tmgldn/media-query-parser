@@ -2,8 +2,8 @@
   "include": ["src/**/*.ts"],
   "exclude": ["src/**/*.test.ts"],
   "compilerOptions": {
-    "target": "es2023",
-    "lib": ["es2023"],
+    "target": "ES2019",
+    "lib": ["ES2019"],
     "types": ["node"],
     "module": "commonjs",
     "strict": true,
