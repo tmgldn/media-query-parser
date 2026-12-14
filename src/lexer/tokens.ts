@@ -569,7 +569,8 @@ export const consumeNumber = (
   }
 
   const numberString = String.fromCodePoint(...numberChars);
-  let value = flag === "number" ? Number.parseFloat(numberString) : Number.parseInt(numberString);
+  let value =
+    flag === "number" ? Number.parseFloat(numberString) : Number.parseInt(numberString, 10);
   // convert -0 to 0
   if (value === 0) value = 0;
 

@@ -163,6 +163,9 @@ https://prismjs.com/download.html#themes=prism&languages=json */
     </style>
   </head>
   <body>
+    <div style="font-size: 12px; color: #777; margin-bottom: 8px">
+      media-query-parser <span id="mqp-version"></span>
+    </div>
     <label class="code" style="font-size: 18px">
       <span style="display: flex; align-items: baseline">
         <span>@media&nbsp;</span>
@@ -680,6 +683,17 @@ https://prismjs.com/download.html#themes=prism&languages=json */
       const stringifyEl = document.querySelector("#stringify");
       const dataValEls = document.querySelectorAll("[data-val]");
       const dataParseFuncEls = document.querySelectorAll("[data-parse-func]");
+
+      // the embedded mqp/ is a copy of the last published npm version; show which
+      const versionEl = document.querySelector("#mqp-version");
+      fetch("./mqp/package.json")
+        .then((res) => res.json())
+        .then((pkg) => {
+          versionEl.textContent = `v${pkg.version}`;
+        })
+        .catch(() => {
+          versionEl.textContent = "(version unknown)";
+        });
 
       globalThis.Prism.hooks.add("complete", (context) => {
         context.element.querySelectorAll("code .token.property").forEach((propEl) => {

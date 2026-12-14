@@ -22,7 +22,7 @@ export const generateQueryList = (queryList: QueryListNode): string =>
 export const generateQuery = (mediaQuery: QueryNode): string => {
   let str = "";
   if (mediaQuery.prefix) {
-    str += mediaQuery.prefix + " ";
+    str += `${mediaQuery.prefix} `;
   }
   const doesNeedAll = mediaQuery.prefix !== undefined || !mediaQuery.condition;
   if (doesNeedAll || mediaQuery.type !== undefined) {
@@ -43,7 +43,7 @@ export const generateQuery = (mediaQuery: QueryNode): string => {
 
 export const generateInParens = (inParens: InParensNode): string => {
   if (inParens.node._t === "condition") {
-    return "(" + generateCondition(inParens.node) + ")";
+    return `(${generateCondition(inParens.node)})`;
   } else if (inParens.node._t === "feature") {
     return generateFeature(inParens.node);
   } else {
@@ -53,7 +53,7 @@ export const generateInParens = (inParens: InParensNode): string => {
 
 export const generateCondition = (condition: ConditionNode | ConditionWithoutOrNode): string => {
   return condition.op === "not"
-    ? "not " + generateInParens(condition.nodes[0])
+    ? `not ${generateInParens(condition.nodes[0])}`
     : (condition.nodes ?? []).map((b) => `${generateInParens(b)}`).join(` ${condition.op} `);
 };
 export const generateFeature = (feature: FeatureNode): string => {
@@ -72,7 +72,7 @@ export const generateFeatureBoolean = (feature: BooleanFeatureNode): string => {
   return feature.feature;
 };
 export const generateFeatureValue = (feature: PlainFeatureNode): string => {
-  return feature.feature + ": " + generateValue(feature.value);
+  return `${feature.feature}: ${generateValue(feature.value)}`;
 };
 export const generateFeatureRange = (feature: RangeFeatureNode): string => {
   return feature.ops === 1
