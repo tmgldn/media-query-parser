@@ -3,8 +3,6 @@
 XZX_BADGE_NPM_ZXZ XZX_BADGE_TYPES_ZXZ XZX_BADGE_DEPENDENCIES_ZXZ XZX_BADGE_SIZE_ZXZ
 XZX_BADGE_LICENCE_ZXZ XZX_BADGE_COVERAGE_ZXZ
 
-`XZX_PACKAGE_NAME_ZXZ` ...
-
 - **Create a JS object from a CSS media query list**
 - **Create a CSS media query list from a JS object**
 - **Returns a ParserError for invalid CSS media queries**

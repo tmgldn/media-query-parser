@@ -5,8 +5,6 @@
 ![npm: v3.1.2](docs/badges/badge.npm.svg) ![types: typescript](docs/badges/badge.types.svg) ![dependencies: 0](docs/badges/badge.dependencies.svg) ![size: 22.7kB](docs/badges/badge.size.svg)
 ![licence: CC BY 4.0](docs/badges/badge.licence.svg) ![coverage: 100%](docs/badges/badge.coverage.svg)
 
-`media-query-parser` ...
-
 - **Create a JS object from a CSS media query list**
 - **Create a CSS media query list from a JS object**
 - **Returns a ParserError for invalid CSS media queries**

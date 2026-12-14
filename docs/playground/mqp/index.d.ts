@@ -7,7 +7,7 @@ import { ConditionNode, FeatureNode, ParserError, QueryListNode, QueryNode, Valu
  *
  * - _an invalid media-query child **does not** make the media-query-list invalid_
  *  - each invalid media query child is replaced with undefined
- * - can **return** a ParserError (e.g. an unterminated string is a CSS syntax error)
+ * - can **return** a ParserError (e.g. CSS syntax error, such as an unterminated string)
  *
  * @example
  * ```ts
