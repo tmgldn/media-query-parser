@@ -107,8 +107,7 @@ npm add XZX_PACKAGE_NAME_ZXZ
 
 ## Node versions
 
-This library supports `node >=16.6.0` via both `require()` and import. Below that, transpile the
-shipped CommonJS code yourself.
+Minimum version support: `node >=11.0.0` (for `TextEncoder`).
 
 ## Contributing
 

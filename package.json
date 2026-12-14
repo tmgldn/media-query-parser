@@ -35,7 +35,7 @@
     "url": "https://tom.bio"
   },
   "engines": {
-    "node": ">=16.6.0"
+    "node": ">=11.0.0"
   },
   "files": [
     "dist"
