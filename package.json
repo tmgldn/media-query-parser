@@ -52,7 +52,7 @@
     "build:docs": "bunx --yes typedoc@0.28.20"
   },
   "devDependencies": {
-    "lib-easy": "^0.6.0",
+    "lib-easy": "^0.7.0",
     "typescript": "^7.0.2"
   }
 }
