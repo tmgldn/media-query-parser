@@ -455,16 +455,7 @@ export const matchConditionWithoutOr = (
   }
 };
 
-/**
- * https://www.w3.org/TR/2026/WD-mediaqueries-5-20260219/#typedef-media-type
- *
- * "The <media-type> production does not include the keywords only, not, and, or, and layer."
- *
- * The exclusion of layer is new since the 2021-12-18 Working Draft; it would otherwise be
- * ambiguous with the `@import url(…) layer;` syntax for cascade layers. (See [CSS-CASCADE-5].)
- *
- * Ident tokens are already lowercased by the lexer, so a plain comparison is enough.
- */
+/** https://www.w3.org/TR/2026/WD-mediaqueries-5-20260219/#ref-for-typedef-media-type%E2%91%A0 */
 const RESERVED_MEDIA_TYPE_KEYWORDS = new Set(["only", "not", "and", "or", "layer"]);
 
 export const matchQuery = (ts: ParserToken[]): Match<QueryNode> => {

@@ -100,9 +100,6 @@ test("matchQuery", async () => {
 });
 
 test("reserved media type keywords", async () => {
-  // https://www.w3.org/TR/2026/WD-mediaqueries-5-20260219/#changes-since-2021-12-12
-  // disallowed `layer` as a media type; the other keywords were already excluded from
-  // <media-type> in the 2021-12-18 Working Draft
   expectAll(`layer`, [false]);
   expectAll(`not layer`, [false]);
   expectAll(`only layer`, [false]);
@@ -111,8 +108,9 @@ test("reserved media type keywords", async () => {
   expectAll(`not LAYER`, [false]);
   expectAll(`AND`, [false]);
   expectAll(`OR`, [false]);
-  // unknown types are still valid, and keywords are fine as feature names
+  // unknown types are still valid
   expectValid(`vr`);
+  // keywords are fine as feature names
   expectValid(`(layer)`);
   expectValid(`(not: 10px)`);
 });
