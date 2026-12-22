@@ -96,7 +96,7 @@ export type QueryListNode = { _t: "query-list"; nodes: Array<QueryNode | undefin
 export type QueryNode = Simplify<
   (
     | { _t: "query"; prefix?: undefined; type?: undefined; condition: ConditionNode }
-    | { _t: "query"; prefix?: "not" | "only"; type: string; condition?: ConditionWithoutOrNode }
+    | { _t: "query"; prefix?: "not" | "only"; type: string; condition?: ConditionNode }
   ) &
     FileRange
 >;
