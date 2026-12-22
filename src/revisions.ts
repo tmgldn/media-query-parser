@@ -27,7 +27,9 @@ export interface Grammar {
   reservedMediaTypes: ReadonlySet<string>;
 }
 
-const GRAMMARS = {
+const GRAMMARS = Object.create(null) as Record<DatedRevision, Grammar>;
+
+Object.assign(GRAMMARS, {
   "mq3@2012-06-19": {
     modern: false,
     allowOrAfterType: false,
@@ -128,7 +130,7 @@ const GRAMMARS = {
     requireWhitespace: true,
     reservedMediaTypes: new Set(["only", "not", "and", "or", "layer"]),
   },
-} satisfies Record<DatedRevision, Grammar>;
+} satisfies Record<DatedRevision, Grammar>);
 
 /** Supported dated revisions, ordered from oldest to newest by publication date. */
 export const REVISIONS: readonly DatedRevision[] = Object.keys(GRAMMARS) as DatedRevision[];
@@ -160,11 +162,11 @@ export const createParseContext = (
   const revision = options?.revision === undefined ? "latest" : options.revision;
   if (revision === "latest") return undefined;
 
-  // biome-ignore lint/suspicious/noPrototypeBuiltins: Object.hasOwn is unavailable in Node 11.
-  if (!Object.prototype.hasOwnProperty.call(GRAMMARS, revision)) {
+  const grammar = GRAMMARS[revision];
+  if (grammar === undefined) {
     throw new Error(`Unknown revision: ${String(revision)}`);
   }
-  return { grammar: GRAMMARS[revision], errid };
+  return { grammar, errid };
 };
 
 export const recordRevisionError = (
