@@ -109,10 +109,12 @@ test("all parse functions accept revisions and report construct-level errors", (
 });
 
 test("unknown revision keys throw at runtime for every parse function", () => {
-  const options = { revision: "mq4@1999-01-01" } as unknown as ParseOptions;
   const parsers = [parseMediaQueryList, parseMediaQuery, parseMediaCondition, parseMediaFeature];
-  for (const parse of parsers) {
-    throws(() => parse("screen", options), /Unknown revision/);
+  for (const revision of ["mq4@1999-01-01", "toString", "__proto__"]) {
+    const options = { revision } as unknown as ParseOptions;
+    for (const parse of parsers) {
+      throws(() => parse("screen", options), /Unknown revision/);
+    }
   }
 });
 
