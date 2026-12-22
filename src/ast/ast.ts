@@ -1,3 +1,4 @@
+import { type ParseContext, recordRevisionError } from "../revisions.ts";
 import type {
   BooleanFeatureNode,
   ConditionNode,
@@ -237,28 +238,94 @@ export const matchBoolean = (ts: ParserToken[], i = 0): Match<BooleanFeatureNode
   }
 };
 
-export const matchFeature = (ts: ParserToken[], i = 0): Match<FeatureNode> => {
+const getFeatureValues = (feature: FeatureNode): ValueNode[] => {
+  if (feature.context === "boolean") return [];
+  if (feature.context === "value") return [feature.value];
+  return feature.ops === 1 ? [feature.value] : [feature.minValue, feature.maxValue];
+};
+
+const recordFeatureRevisionError = (
+  ts: ParserToken[],
+  tokenStart: number,
+  tokenEnd: number,
+  feature: FeatureNode,
+  context: ParseContext | undefined,
+): boolean => {
+  if (!context) return false;
+  if (!context.grammar.modern && feature.context === "range") {
+    recordRevisionError(context, feature.start, feature.end);
+    return true;
+  }
+
+  for (const value of getFeatureValues(feature)) {
+    if (
+      feature.context === "range" &&
+      !context.grammar.allowNegativeRange &&
+      (value._t === "number" || value._t === "dimension") &&
+      value.value < 0
+    ) {
+      recordRevisionError(context, value.start, value.end);
+      return true;
+    }
+    if (value._t === "ratio" && !context.grammar.allowDecimalRatio) {
+      for (let tokenIndex = tokenStart + 1; tokenIndex < tokenEnd; tokenIndex += 1) {
+        const token = at(ts, tokenIndex);
+        if (
+          token._t === "number" &&
+          token.flag === "number" &&
+          token.start >= value.start &&
+          token.end <= value.end
+        ) {
+          recordRevisionError(context, value.start, value.end);
+          return true;
+        }
+      }
+    }
+  }
+  return false;
+};
+
+export const matchFeature = (
+  ts: ParserToken[],
+  i = 0,
+  context?: ParseContext,
+): Match<FeatureNode> => {
   const a = at(ts, i);
   if (a?._t === "(") {
     const b = matchPlain(ts, i + 1) ?? matchRange(ts, i + 1) ?? matchBoolean(ts, i + 1);
     if (b) {
       const c = at(ts, b.i);
       if (c?._t === ")") {
+        if (recordFeatureRevisionError(ts, i, b.i, b.t, context)) return undefined;
         return { t: b.t, i: b.i + 1 };
       }
     }
   }
 };
-export const matchGeneralEnclosed = (ts: ParserToken[], i = 0): Match<GeneralEnclosedNode> => {
+
+export const matchGeneralEnclosed = (
+  ts: ParserToken[],
+  i = 0,
+  context?: ParseContext,
+): Match<GeneralEnclosedNode> => {
   const a = at(ts, i);
   if (a && (a._t === "function" || a._t === "(")) {
     const stack: Array<"(" | "[" | "{"> = ["("];
+    let emptyFunction: { start: number; end: number } | undefined;
+    if (context && a._t === "function" && !context.grammar.allowEmptyFunction) {
+      const close = at(ts, i + 1);
+      if (close?._t === ")") emptyFunction = { start: a.start, end: close.end };
+    }
     let j = i + 1;
     let b = at(ts, j);
     cycle: while (b) {
       switch (b._t) {
         case "function":
         case "(": {
+          if (b._t === "function" && context && !context.grammar.allowEmptyFunction) {
+            const close = at(ts, j + 1);
+            if (close?._t === ")") emptyFunction = { start: b.start, end: close.end };
+          }
           stack.push("(");
           break;
         }
@@ -292,12 +359,36 @@ export const matchGeneralEnclosed = (ts: ParserToken[], i = 0): Match<GeneralEnc
       b = at(ts, ++j);
     }
     if (stack.length === 0) {
+      const end = at(ts, j).end;
+      if (
+        context &&
+        a._t === "function" &&
+        context.grammar.requireWhitespace &&
+        (a.value === "not" || a.value === "only")
+      ) {
+        recordRevisionError(context, a.start, end);
+        return undefined;
+      }
+      if (emptyFunction) {
+        recordRevisionError(context, emptyFunction.start, emptyFunction.end);
+        return undefined;
+      }
+      if (context && !context.grammar.allowBareValue && a._t === "(") {
+        const name = at(ts, i + 1);
+        if (name?._t === "ident") {
+          const value = matchValue(ts, i + 2);
+          if (value && value.i === j) {
+            recordRevisionError(context, name.start, at(ts, value.i - 1).end);
+            return undefined;
+          }
+        }
+      }
       return {
         t: {
           _t: "general-enclosed",
           tokens: ts.slice(i, j + 1),
           start: a.start,
-          end: at(ts, j).end,
+          end,
         },
         i: j + 1,
       };
@@ -305,15 +396,26 @@ export const matchGeneralEnclosed = (ts: ParserToken[], i = 0): Match<GeneralEnc
   }
 };
 
-export const matchInParens = (ts: ParserToken[], i = 0): Match<InParensNode> => {
-  const a = matchFeature(ts, i);
+export const matchInParens = (
+  ts: ParserToken[],
+  i = 0,
+  context?: ParseContext,
+): Match<InParensNode> => {
+  const a = matchFeature(ts, i, context);
+  if (context?.error) return undefined;
   if (a) {
     return { t: { _t: "in-parens", node: a.t }, i: a.i };
   }
 
   const b = at(ts, i);
+  if (context && !context.grammar.modern) {
+    const enclosed = matchGeneralEnclosed(ts, i);
+    if (enclosed) recordRevisionError(context, enclosed.t.start, enclosed.t.end);
+    return undefined;
+  }
+
   if (b?._t === "(") {
-    const c = matchCondition(ts, i + 1);
+    const c = matchCondition(ts, i + 1, context);
     if (c) {
       const d = at(ts, c.i);
       if (d?._t === ")") {
@@ -322,42 +424,70 @@ export const matchInParens = (ts: ParserToken[], i = 0): Match<InParensNode> => 
     }
   }
 
-  const e = matchGeneralEnclosed(ts, i);
+  if (context?.error) return undefined;
+  const e = matchGeneralEnclosed(ts, i, context);
   if (e) {
     return { t: { _t: "in-parens", node: e.t }, i: e.i };
   }
 };
 
-export const matchOr = (ts: ParserToken[], i = 0): Match<InParensNode> => {
+export const matchOr = (ts: ParserToken[], i = 0, context?: ParseContext): Match<InParensNode> => {
   const a = at(ts, i);
   if (a?._t === "ident" && a.value === "or") {
-    const b = matchInParens(ts, i + 1);
+    const next = at(ts, i + 1);
+    const b = matchInParens(ts, i + 1, context);
     if (b) {
+      if (context && !context.grammar.modern) {
+        recordRevisionError(context, a.start, at(ts, b.i - 1).end);
+        return undefined;
+      }
+      if (context?.grammar.requireWhitespace && (!a.isAfterSpace || !next?.isAfterSpace)) {
+        recordRevisionError(context, a.start, a.end);
+        return undefined;
+      }
       return { t: b.t, i: b.i };
     }
   }
 };
-export const matchAnd = (ts: ParserToken[], i = 0): Match<InParensNode> => {
+export const matchAnd = (ts: ParserToken[], i = 0, context?: ParseContext): Match<InParensNode> => {
   const a = at(ts, i);
   if (a?._t === "ident" && a.value === "and") {
-    const b = matchInParens(ts, i + 1);
+    const next = at(ts, i + 1);
+    const b = matchInParens(ts, i + 1, context);
     if (b) {
+      if (context?.grammar.requireWhitespace && (!a.isAfterSpace || !next?.isAfterSpace)) {
+        recordRevisionError(context, a.start, a.end);
+        return undefined;
+      }
       return { t: b.t, i: b.i };
     }
   }
 };
-export const matchNot = (ts: ParserToken[], i = 0): Match<InParensNode> => {
+export const matchNot = (ts: ParserToken[], i = 0, context?: ParseContext): Match<InParensNode> => {
   const a = at(ts, i);
   if (a?._t === "ident" && a.value === "not") {
-    const b = matchInParens(ts, i + 1);
+    const next = at(ts, i + 1);
+    const b = matchInParens(ts, i + 1, context);
     if (b) {
+      if (context && !context.grammar.modern) {
+        recordRevisionError(context, a.start, at(ts, b.i - 1).end);
+        return undefined;
+      }
+      if (context?.grammar.requireWhitespace && !next?.isAfterSpace) {
+        recordRevisionError(context, a.start, a.end);
+        return undefined;
+      }
       return { t: b.t, i: b.i };
     }
   }
 };
 
-export const matchCondition = (ts: ParserToken[], i = 0): Match<ConditionNode> => {
-  const a = matchNot(ts, i);
+export const matchCondition = (
+  ts: ParserToken[],
+  i = 0,
+  context?: ParseContext,
+): Match<ConditionNode> => {
+  const a = matchNot(ts, i, context);
   if (a) {
     return {
       t: {
@@ -370,17 +500,17 @@ export const matchCondition = (ts: ParserToken[], i = 0): Match<ConditionNode> =
       i: a.i,
     };
   } else {
-    const b = matchInParens(ts, i);
+    const b = matchInParens(ts, i, context);
     if (b) {
-      const c = matchAnd(ts, b.i);
+      const c = matchAnd(ts, b.i, context);
       if (c) {
         const expressions: InParensNode[] = [c.t];
         let lastI = c.i;
-        let next = matchAnd(ts, c.i);
+        let next = matchAnd(ts, c.i, context);
         while (next) {
           expressions.push(next.t);
           lastI = next.i;
-          next = matchAnd(ts, next.i);
+          next = matchAnd(ts, next.i, context);
         }
         return {
           t: {
@@ -393,15 +523,15 @@ export const matchCondition = (ts: ParserToken[], i = 0): Match<ConditionNode> =
           i: lastI,
         };
       }
-      const d = matchOr(ts, b.i);
+      const d = matchOr(ts, b.i, context);
       if (d) {
         const expressions: InParensNode[] = [d.t];
         let lastI = d.i;
-        let next = matchOr(ts, d.i);
+        let next = matchOr(ts, d.i, context);
         while (next) {
           expressions.push(next.t);
           lastI = next.i;
-          next = matchOr(ts, next.i);
+          next = matchOr(ts, next.i, context);
         }
         return {
           t: {
@@ -431,8 +561,9 @@ export const matchCondition = (ts: ParserToken[], i = 0): Match<ConditionNode> =
 export const matchConditionWithoutOr = (
   ts: ParserToken[],
   i = 0,
+  context?: ParseContext,
 ): Match<ConditionWithoutOrNode> => {
-  const a = matchNot(ts, i);
+  const a = matchNot(ts, i, context);
   if (a) {
     return {
       t: {
@@ -445,17 +576,17 @@ export const matchConditionWithoutOr = (
       i: a.i,
     };
   } else {
-    const b = matchInParens(ts, i);
+    const b = matchInParens(ts, i, context);
     if (b) {
-      const c = matchAnd(ts, b.i);
+      const c = matchAnd(ts, b.i, context);
       if (c) {
         const expressions: InParensNode[] = [c.t];
         let lastI = c.i;
-        let next = matchAnd(ts, c.i);
+        let next = matchAnd(ts, c.i, context);
         while (next) {
           expressions.push(next.t);
           lastI = next.i;
-          next = matchAnd(ts, next.i);
+          next = matchAnd(ts, next.i, context);
         }
         return {
           t: {
@@ -485,20 +616,85 @@ export const matchConditionWithoutOr = (
 /** https://www.w3.org/TR/2026/WD-mediaqueries-5-20260219/#ref-for-typedef-media-type%E2%91%A0 */
 const RESERVED_MEDIA_TYPE_KEYWORDS = new Set(["only", "not", "and", "or", "layer"]);
 
-export const matchQuery = (ts: ParserToken[]): Match<QueryNode> => {
-  const a = matchCondition(ts, 0);
+const matchTypeCondition = (
+  ts: ParserToken[],
+  i: number,
+  context: ParseContext | undefined,
+): Match<ConditionNode> =>
+  context?.grammar.allowOrAfterType
+    ? matchCondition(ts, i, context)
+    : matchConditionWithoutOr(ts, i, context);
+
+const hasTrailingOr = (
+  ts: ParserToken[],
+  i: number,
+  context: ParseContext | undefined,
+): boolean => {
+  if (!context || context.grammar.allowOrAfterType) return false;
+  const token = at(ts, i);
+  if (token?._t === "ident" && token.value === "or") {
+    const operand = matchOr(ts, i, context);
+    if (operand || context.error) {
+      if (!context.error) recordRevisionError(context, token.start, token.end);
+      return true;
+    }
+  }
+  return false;
+};
+
+const hasValidQueryAndWhitespace = (
+  and: ParserToken,
+  next: ParserToken | undefined,
+  context: ParseContext | undefined,
+): boolean => {
+  if (context?.grammar.requireWhitespace && (!and.isAfterSpace || !next?.isAfterSpace)) {
+    recordRevisionError(context, and.start, and.end);
+    return false;
+  }
+  return true;
+};
+
+function isCompleteQueryWithoutReserved(ts: ParserToken[], context: ParseContext): boolean {
+  const probeContext: ParseContext = {
+    grammar: { ...context.grammar, reservedMediaTypes: new Set<string>() },
+    errid: context.errid,
+  };
+  const probe = matchQuery(ts, probeContext);
+  if (probeContext.error) {
+    recordRevisionError(context, probeContext.error.start, probeContext.error.end);
+  }
+  return probe !== undefined && probe.i === ts.length && !probeContext.error;
+}
+
+export const matchQuery = (ts: ParserToken[], context?: ParseContext): Match<QueryNode> => {
+  const a = matchCondition(ts, 0, context);
+  if (context?.error) return undefined;
   if (a) {
     return { t: { _t: "query", condition: a.t, start: 0, end: at(ts, a.i - 1).end }, i: a.i };
   } else {
     const b = at(ts, 0);
     if (b?._t === "ident") {
+      const reserved = context ? context.grammar.reservedMediaTypes : RESERVED_MEDIA_TYPE_KEYWORDS;
       if (b.value === "not" || b.value === "only") {
         const c = at(ts, 1);
-        if (c?._t === "ident" && !RESERVED_MEDIA_TYPE_KEYWORDS.has(c.value)) {
+        if (c?._t === "ident") {
+          if (reserved.has(c.value)) {
+            if (context && isCompleteQueryWithoutReserved(ts, context)) {
+              recordRevisionError(context, c.start, c.end);
+            }
+            return undefined;
+          }
+          if (context?.grammar.requireWhitespace && !c.isAfterSpace) {
+            recordRevisionError(context, b.start, b.end);
+            return undefined;
+          }
           const d = at(ts, 2);
           if (d?._t === "ident" && d.value === "and") {
-            const e = matchConditionWithoutOr(ts, 3);
+            const e = matchTypeCondition(ts, 3, context);
+            if (context?.error) return undefined;
             if (e) {
+              if (!hasValidQueryAndWhitespace(d, at(ts, 3), context)) return undefined;
+              if (hasTrailingOr(ts, e.i, context)) return undefined;
               return {
                 t: {
                   _t: "query",
@@ -516,24 +712,34 @@ export const matchQuery = (ts: ParserToken[]): Match<QueryNode> => {
         }
       }
 
-      if (!RESERVED_MEDIA_TYPE_KEYWORDS.has(b.value)) {
-        const f = at(ts, 1);
-        if (f?._t === "ident" && f.value === "and") {
-          const g = matchConditionWithoutOr(ts, 2);
-          if (g) {
-            return {
-              t: { _t: "query", condition: g.t, type: b.value, start: 0, end: at(ts, g.i - 1).end },
-              i: g.i,
-            };
-          }
+      if (reserved.has(b.value)) {
+        if (context && isCompleteQueryWithoutReserved(ts, context)) {
+          recordRevisionError(context, b.start, b.end);
         }
-        return { t: { _t: "query", type: b.value, start: 0, end: b.end }, i: 1 };
+        return undefined;
       }
+      const f = at(ts, 1);
+      if (f?._t === "ident" && f.value === "and") {
+        const g = matchTypeCondition(ts, 2, context);
+        if (context?.error) return undefined;
+        if (g) {
+          if (!hasValidQueryAndWhitespace(f, at(ts, 2), context)) return undefined;
+          if (hasTrailingOr(ts, g.i, context)) return undefined;
+          return {
+            t: { _t: "query", condition: g.t, type: b.value, start: 0, end: at(ts, g.i - 1).end },
+            i: g.i,
+          };
+        }
+      }
+      return { t: { _t: "query", type: b.value, start: 0, end: b.end }, i: 1 };
     }
   }
 };
 
-export const matchQueryList = (parsingTokens: ParserToken[]): QueryListNode => {
+export const matchQueryList = (
+  parsingTokens: ParserToken[],
+  context?: ParseContext,
+): QueryListNode => {
   const mediaQueriesParserTokens = splitMediaQueryList(parsingTokens);
 
   if (mediaQueriesParserTokens.length === 1 && mediaQueriesParserTokens[0]?.length === 0) {
@@ -542,7 +748,7 @@ export const matchQueryList = (parsingTokens: ParserToken[]): QueryListNode => {
   } else {
     const qs: Array<QueryNode | undefined> = [];
     for (const mediaQueryParserTokens of mediaQueriesParserTokens) {
-      const a = matchQuery(mediaQueryParserTokens);
+      const a = matchQuery(mediaQueryParserTokens, context);
       if (a && a.i === mediaQueryParserTokens.length) {
         qs.push(a.t);
       } else {

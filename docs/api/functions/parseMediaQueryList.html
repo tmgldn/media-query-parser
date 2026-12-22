@@ -13,20 +13,22 @@
 <section class="tsd-panel">
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="parsemediaquerylist"><span class="tsd-kind-call-signature">parseMediaQueryList</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">str</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="../types/QueryListNode.html" class="tsd-signature-type tsd-kind-type-alias">QueryListNode</a> <span class="tsd-signature-symbol">|</span> <a href="../types/ParserError.html" class="tsd-signature-type tsd-kind-type-alias">ParserError</a><a href="#parsemediaquerylist" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="parsemediaquerylist"><span class="tsd-kind-call-signature">parseMediaQueryList</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">str</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">options</span><span class="tsd-signature-symbol">?:</span> <a href="../interfaces/ParseOptions.html" class="tsd-signature-type tsd-kind-interface">ParseOptions</a><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="../types/QueryListNode.html" class="tsd-signature-type tsd-kind-type-alias">QueryListNode</a> <span class="tsd-signature-symbol">|</span> <a href="../types/ParserError.html" class="tsd-signature-type tsd-kind-type-alias">ParserError</a><a href="#parsemediaquerylist" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
 <div class="tsd-comment tsd-typography"><p>creates an AST from a <strong>media-query-list</strong> string; parses comma-separated media queries correctly</p>
 <p>Important:</p>
 <ul>
-<li><em>an invalid media-query child <strong>does not</strong> make the media-query-list invalid</em></li>
-<li>each invalid media query child is replaced with undefined</li>
-<li>can <strong>return</strong> a ParserError (e.g. CSS syntax error, such as an unterminated string)</li>
+<li>Invalid children are replaced with <code>undefined</code>, except that a construct excluded by <code>options.revision</code> returns a <code>ParserError</code> for the whole list</li>
+<li>CSS syntax errors, such as an unterminated string, also return a <code>ParserError</code></li>
 </ul>
 </div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">str</span>: <span class="tsd-signature-type">string</span></span></li></ul></div>
+<li><span><span class="tsd-kind-parameter">str</span>: <span class="tsd-signature-type">string</span></span></li>
+<li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">options</span>: <a href="../interfaces/ParseOptions.html" class="tsd-signature-type tsd-kind-interface">ParseOptions</a></span>
+<div class="tsd-comment tsd-typography"><p>Optional parsing options; <code>revision</code> defaults to <code>&quot;latest&quot;</code>.</p>
+</div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <a href="../types/QueryListNode.html" class="tsd-signature-type tsd-kind-type-alias">QueryListNode</a> <span class="tsd-signature-symbol">|</span> <a href="../types/ParserError.html" class="tsd-signature-type tsd-kind-type-alias">ParserError</a></h4>
 <div class="tsd-comment tsd-typography">
 <div class="tsd-tag-example">
@@ -35,7 +37,7 @@
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/tmgldn/media-query-parser/blob/main/src/index.ts#L84">index.ts:84</a></li></ul></aside></div></li></ul></section></div>
+<li>Defined in <a href="https://github.com/tmgldn/media-query-parser/blob/main/src/index.ts#L85">index.ts:85</a></li></ul></aside></div></li></ul></section></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

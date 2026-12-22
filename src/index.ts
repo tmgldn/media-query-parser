@@ -25,6 +25,7 @@ import {
   generateValue,
 } from "./generator/generator.ts";
 import { lexer } from "./lexer/lexer.ts";
+import { createParseContext, type ParseOptions } from "./revisions.ts";
 import {
   at,
   type ConditionNode,
@@ -41,10 +42,10 @@ import {
  *
  * Important:
  *
- * - _an invalid media-query child **does not** make the media-query-list invalid_
- *  - each invalid media query child is replaced with undefined
- * - can **return** a ParserError (e.g. CSS syntax error, such as an unterminated string)
+ * - Invalid children are replaced with `undefined`, except that a construct excluded by `options.revision` returns a `ParserError` for the whole list
+ * - CSS syntax errors, such as an unterminated string, also return a `ParserError`
  *
+ * @param options - Optional parsing options; `revision` defaults to `"latest"`.
  * @example
  * ```ts
  * console.log(parseMediaQueryList(`print, #invalid, (min-width: 1000px)`));
@@ -81,13 +82,22 @@ import {
  * // }
  * ```
  */
-export const parseMediaQueryList = (str: string): QueryListNode | ParserError => {
+export const parseMediaQueryList = (
+  str: string,
+  options?: ParseOptions,
+): QueryListNode | ParserError => {
+  const context = createParseContext(options, "INVALID_QUERY");
   const tokens = lexer(str);
-  return isParserError(tokens) ? tokens : matchQueryList(tokens);
+  if (isParserError(tokens)) return tokens;
+
+  const result = matchQueryList(tokens, context);
+  return context?.error ?? result;
 };
 
 /**
  * creates an AST from a **media-query** string
+ *
+ * @param options - Optional parsing options; `revision` defaults to `"latest"`.
  * @example
  * ```ts
  * console.log(parseMediaQuery(`screen and (monochrome)`));
@@ -111,12 +121,14 @@ export const parseMediaQueryList = (str: string): QueryListNode | ParserError =>
  * // }
  * ```
  */
-export const parseMediaQuery = (str: string): QueryNode | ParserError => {
+export const parseMediaQuery = (str: string, options?: ParseOptions): QueryNode | ParserError => {
+  const context = createParseContext(options, "INVALID_QUERY");
   const tokens = lexer(str);
   if (isParserError(tokens)) {
     return tokens;
   } else {
-    const query = matchQuery(tokens);
+    const query = matchQuery(tokens, context);
+    if (context?.error) return context.error;
     return query && query.i === tokens.length
       ? query.t
       : {
@@ -130,6 +142,7 @@ export const parseMediaQuery = (str: string): QueryNode | ParserError => {
 /**
  * creates an AST from a **media-condition** string
  *
+ * @param options - Optional parsing options; `revision` defaults to `"latest"`.
  * @example
  * ```ts
  * console.log(parseMediaCondition(`((aspect-ratio > 1/2) or (monochrome))`));
@@ -171,12 +184,17 @@ export const parseMediaQuery = (str: string): QueryNode | ParserError => {
  * // }
  * ```
  */
-export const parseMediaCondition = (str: string): ConditionNode | ParserError => {
+export const parseMediaCondition = (
+  str: string,
+  options?: ParseOptions,
+): ConditionNode | ParserError => {
+  const context = createParseContext(options, "INVALID_CONDITION");
   const tokens = lexer(str);
   if (isParserError(tokens)) {
     return tokens;
   } else {
-    const condition = matchCondition(tokens);
+    const condition = matchCondition(tokens, 0, context);
+    if (context?.error) return context.error;
     return condition && condition.i === tokens.length
       ? condition.t
       : {
@@ -190,6 +208,7 @@ export const parseMediaCondition = (str: string): ConditionNode | ParserError =>
 /**
  * creates an AST from a **media-feature** string - including parentheses
  *
+ * @param options - Optional parsing options; `revision` defaults to `"latest"`.
  * @example
  * ```ts
  * console.log(parseMediaFeature(`(min-width: 768px)`));
@@ -203,12 +222,17 @@ export const parseMediaCondition = (str: string): ConditionNode | ParserError =>
  * // }
  * ```
  */
-export const parseMediaFeature = (str: string): FeatureNode | ParserError => {
+export const parseMediaFeature = (
+  str: string,
+  options?: ParseOptions,
+): FeatureNode | ParserError => {
+  const context = createParseContext(options, "INVALID_FEATURE");
   const tokens = lexer(str);
   if (isParserError(tokens)) {
     return tokens;
   } else {
-    const feature = matchFeature(tokens);
+    const feature = matchFeature(tokens, 0, context);
+    if (context?.error) return context.error;
     return feature && feature.i === tokens.length
       ? feature.t
       : {
@@ -269,4 +293,6 @@ export const stringify = (
   }
 };
 
+export type { DatedRevision, ParseOptions, Revision } from "./revisions.ts";
+export { REVISIONS } from "./revisions.ts";
 export * from "./utils.ts";
