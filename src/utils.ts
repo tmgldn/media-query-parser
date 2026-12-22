@@ -92,7 +92,13 @@ export type ParserToken = Simplify<
 
 /** https://www.w3.org/TR/2021/WD-mediaqueries-5-20211218/#typedef-media-query-list */
 export type QueryListNode = { _t: "query-list"; nodes: Array<QueryNode | undefined> };
-/** https://www.w3.org/TR/2021/WD-mediaqueries-5-20211218/#typedef-media-query */
+/**
+ * https://www.w3.org/TR/2021/WD-mediaqueries-5-20211218/#typedef-media-query
+ *
+ * Latest typed queries contain no top-level `or`. The wider `ConditionNode` also represents
+ * `mq4@2014-06-05`, which permitted top-level `or` after a media type. Consumers narrowing typed
+ * queries must account for `OrConditionNode`.
+ */
 export type QueryNode = Simplify<
   (
     | { _t: "query"; prefix?: undefined; type?: undefined; condition: ConditionNode }

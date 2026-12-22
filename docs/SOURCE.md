@@ -88,6 +88,31 @@ if (!isParserError(mediaQuery)) {
 
 Can also be imported via `require("media-query-parser")`.
 
+## Revision-scoped parsing
+
+All four parse functions accept an optional revision. Revisions are identified by the specification level and publication date that introduced a grammar change. `REVISIONS` lists the supported dates from oldest to newest.
+
+```ts
+import { isParserError, parseMediaQuery, REVISIONS } from "media-query-parser";
+
+const oldResult = parseMediaQuery("(width > 100px)", {
+  revision: "mq3@2012-06-19",
+});
+const modernResult = parseMediaQuery("(width > 100px)", {
+  revision: "mq4@2014-06-05",
+});
+
+console.log(isParserError(oldResult)); // true
+console.log(isParserError(modernResult)); // false
+console.log(REVISIONS[0]); // "mq3@2012-06-19"
+```
+
+Omitting `options`, passing `{}`, or passing `{ revision: "latest" }` preserves the current parser behaviour. Dated revisions use the normative grammar for their publication; proposed corrections are applied only after normative adoption. Unknown revision keys throw an error at runtime.
+
+Consumers can extend `Revision` with their own keys and translate them to the appropriate parser revision.
+
+A construct excluded by the selected revision produces a `ParserError` for the whole result, including within a media query list. Other malformed queries in a list retain the usual per-query recovery.
+
 ## Install
 
 ```sh

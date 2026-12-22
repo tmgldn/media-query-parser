@@ -1,5 +1,21 @@
 import type { ParserErrId, ParserError } from "./utils.ts";
 
+/** A dated grammar revision in `mq${level}@${YYYY-MM-DD}` format. */
+export type DatedRevision =
+  | "mq3@2012-06-19"
+  | "mq4@2014-06-05"
+  | "mq4@2016-01-26"
+  | "mq4@2017-09-05"
+  | "mq4@2020-07-21"
+  | "mq4@2021-12-25"
+  | "mq3@2022-04-05"
+  | "mq3@2024-05-21"
+  | "mq4@2026-02-19"
+  | "mq5@2026-02-19";
+
+/** A supported grammar revision, or `"latest"` for the current parser behaviour. */
+export type Revision = "latest" | DatedRevision;
+
 export interface Grammar {
   modern: boolean;
   allowOrAfterType: boolean;
@@ -112,14 +128,17 @@ const GRAMMARS = {
     requireWhitespace: true,
     reservedMediaTypes: new Set(["only", "not", "and", "or", "layer"]),
   },
-} satisfies Record<string, Grammar>;
+} satisfies Record<DatedRevision, Grammar>;
 
-export type DatedRevision = keyof typeof GRAMMARS;
-export type Revision = "latest" | DatedRevision;
-
+/** Supported dated revisions, ordered from oldest to newest by publication date. */
 export const REVISIONS: readonly DatedRevision[] = Object.keys(GRAMMARS) as DatedRevision[];
 
+/** Options shared by all four parse functions. */
 export interface ParseOptions {
+  /**
+   * Grammar revision to apply. Defaults to `"latest"`. Unknown keys throw at runtime.
+   * Dated revisions use normative grammar, not merely proposed corrections.
+   */
   revision?: Revision;
 }
 

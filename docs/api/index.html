@@ -12,7 +12,6 @@
 <h1 id="media-query-parser" class="tsd-anchor-link">media-query-parser<a href="#media-query-parser" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h1>
 <p><img src="media/badge.npm.svg" alt="npm: v3.1.2"> <img src="media/badge.types.svg" alt="types: typescript"> <img src="media/badge.dependencies.svg" alt="dependencies: 0"> <img src="media/badge.size.svg" alt="size: 22.7kB">
 <img src="media/badge.licence.svg" alt="licence: MIT"> <img src="media/badge.coverage.svg" alt="coverage: 100%"></p>
-<p><code>media-query-parser</code> ...</p>
 <ul>
 <li><strong>Create a JS object from a CSS media query list</strong></li>
 <li><strong>Create a CSS media query list from a JS object</strong></li>
@@ -49,6 +48,14 @@ client that precisely matches the spec right down to the quirks.</p>
 </code><button type="button">Copy</button></pre>
 
 <p>Can also be imported via <code>require(&quot;media-query-parser&quot;)</code>.</p>
+<h2 id="revision-scoped-parsing" class="tsd-anchor-link">Revision-scoped parsing<a href="#revision-scoped-parsing" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>All four parse functions accept an optional revision. Revisions are identified by the specification level and publication date that introduced a grammar change. <code>REVISIONS</code> lists the supported dates from oldest to newest.</p>
+<pre><code class="ts"><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-5">isParserError</span><span class="hl-1">, </span><span class="hl-5">parseMediaQuery</span><span class="hl-1">, </span><span class="hl-5">REVISIONS</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-6">&quot;media-query-parser&quot;</span><span class="hl-1">;</span><br/><br/><span class="hl-7">const</span><span class="hl-1"> </span><span class="hl-8">oldResult</span><span class="hl-1"> = </span><span class="hl-9">parseMediaQuery</span><span class="hl-1">(</span><span class="hl-6">&quot;(width &gt; 100px)&quot;</span><span class="hl-1">, {</span><br/><span class="hl-1">  </span><span class="hl-5">revision:</span><span class="hl-1"> </span><span class="hl-6">&quot;mq3@2012-06-19&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">});</span><br/><span class="hl-7">const</span><span class="hl-1"> </span><span class="hl-8">modernResult</span><span class="hl-1"> = </span><span class="hl-9">parseMediaQuery</span><span class="hl-1">(</span><span class="hl-6">&quot;(width &gt; 100px)&quot;</span><span class="hl-1">, {</span><br/><span class="hl-1">  </span><span class="hl-5">revision:</span><span class="hl-1"> </span><span class="hl-6">&quot;mq4@2014-06-05&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">});</span><br/><br/><span class="hl-5">console</span><span class="hl-1">.</span><span class="hl-9">log</span><span class="hl-1">(</span><span class="hl-9">isParserError</span><span class="hl-1">(</span><span class="hl-5">oldResult</span><span class="hl-1">)); </span><span class="hl-4">// true</span><br/><span class="hl-5">console</span><span class="hl-1">.</span><span class="hl-9">log</span><span class="hl-1">(</span><span class="hl-9">isParserError</span><span class="hl-1">(</span><span class="hl-5">modernResult</span><span class="hl-1">)); </span><span class="hl-4">// false</span><br/><span class="hl-5">console</span><span class="hl-1">.</span><span class="hl-9">log</span><span class="hl-1">(</span><span class="hl-8">REVISIONS</span><span class="hl-1">[</span><span class="hl-2">0</span><span class="hl-1">]); </span><span class="hl-4">// &quot;mq3@2012-06-19&quot;</span>
+</code><button type="button">Copy</button></pre>
+
+<p>Omitting <code>options</code>, passing <code>{}</code>, or passing <code>{ revision: &quot;latest&quot; }</code> preserves the current parser behaviour. Dated revisions use the normative grammar for their publication; proposed corrections are applied only after normative adoption. Unknown revision keys throw an error at runtime.</p>
+<p>Consumers can extend <code>Revision</code> with their own keys and translate them to the appropriate parser revision.</p>
+<p>A construct excluded by the selected revision produces a <code>ParserError</code> for the whole result, including within a media query list. Other malformed queries in a list retain the usual per-query recovery.</p>
 <h2 id="install" class="tsd-anchor-link">Install<a href="#install" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <pre><code class="sh"><span class="hl-9">npm</span><span class="hl-1"> </span><span class="hl-6">add</span><span class="hl-1"> </span><span class="hl-6">media-query-parser</span>
 </code><button type="button">Copy</button></pre>
@@ -94,6 +101,7 @@ detect useless ones!)</li>
 <ul>
 <li><a href="#why"><span>Why?</span></a></li>
 <li><a href="#example"><span>Example</span></a></li>
+<li><a href="#revision-scoped-parsing"><span>Revision-<wbr/>scoped parsing</span></a></li>
 <li><a href="#install"><span>Install</span></a></li>
 <li>
 <ul>

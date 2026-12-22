@@ -42,10 +42,10 @@ import {
  *
  * Important:
  *
- * - _an invalid media-query child **does not** make the media-query-list invalid_
- *  - each invalid media query child is replaced with undefined
- * - can **return** a ParserError (e.g. CSS syntax error, such as an unterminated string)
+ * - Invalid children are replaced with `undefined`, except that a construct excluded by `options.revision` returns a `ParserError` for the whole list
+ * - CSS syntax errors, such as an unterminated string, also return a `ParserError`
  *
+ * @param options - Optional parsing options; `revision` defaults to `"latest"`.
  * @example
  * ```ts
  * console.log(parseMediaQueryList(`print, #invalid, (min-width: 1000px)`));
@@ -96,6 +96,8 @@ export const parseMediaQueryList = (
 
 /**
  * creates an AST from a **media-query** string
+ *
+ * @param options - Optional parsing options; `revision` defaults to `"latest"`.
  * @example
  * ```ts
  * console.log(parseMediaQuery(`screen and (monochrome)`));
@@ -140,6 +142,7 @@ export const parseMediaQuery = (str: string, options?: ParseOptions): QueryNode 
 /**
  * creates an AST from a **media-condition** string
  *
+ * @param options - Optional parsing options; `revision` defaults to `"latest"`.
  * @example
  * ```ts
  * console.log(parseMediaCondition(`((aspect-ratio > 1/2) or (monochrome))`));
@@ -205,6 +208,7 @@ export const parseMediaCondition = (
 /**
  * creates an AST from a **media-feature** string - including parentheses
  *
+ * @param options - Optional parsing options; `revision` defaults to `"latest"`.
  * @example
  * ```ts
  * console.log(parseMediaFeature(`(min-width: 768px)`));

@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+### Feature updates
+
+- add revision-scoped parsing to all four parse functions, with ten dated grammar keys
+- export `Revision`, `DatedRevision`, `REVISIONS` and `ParseOptions`
+- organise grammar definitions in one object keyed by exact revision string
+
+### Compatibility notes
+
+- typed `QueryNode.condition` now uses `ConditionNode` so MQ4-2014 can represent top-level `or`; TypeScript consumers that relied on `ConditionWithoutOrNode` for every typed query may need to update their narrowing
+- default, empty-options and `"latest"` parsing remain byte-identical to v3.1.2
+- dated revisions apply normative grammar only; proposed corrections are applied after normative adoption
+- unknown revision keys throw at runtime
+
 ## v3.1.2
 
 ### Feature updates
