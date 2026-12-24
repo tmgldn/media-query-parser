@@ -1,7 +1,7 @@
-# XZX_PACKAGE_NAME_ZXZ
+# DYN_PACKAGE_NAME_DYN
 
-XZX_BADGE_NPM_ZXZ XZX_BADGE_TYPES_ZXZ XZX_BADGE_DEPENDENCIES_ZXZ XZX_BADGE_SIZE_ZXZ
-XZX_BADGE_LICENCE_ZXZ XZX_BADGE_COVERAGE_ZXZ
+DYN_BADGE_NPM_DYN DYN_BADGE_TYPES_DYN DYN_BADGE_DEPENDENCIES_DYN DYN_BADGE_SIZE_DYN
+DYN_BADGE_LICENCE_DYN DYN_BADGE_COVERAGE_DYN
 
 - **Create a JS object from a CSS media query list**
 - **Create a CSS media query list from a JS object**
@@ -116,7 +116,7 @@ A construct excluded by the selected revision produces a `ParserError` for the w
 ## Install
 
 ```sh
-npm add XZX_PACKAGE_NAME_ZXZ
+npm add DYN_PACKAGE_NAME_DYN
 ```
 
 ### [**v3 (Current) Docs**](https://tmgldn.github.io/media-query-parser/)
@@ -145,4 +145,4 @@ Dev environment (for contributing):
 
 ## Licence
 
-XZX_LICENCE_ZXZ
+DYN_LICENCE_DYN
