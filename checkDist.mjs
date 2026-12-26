@@ -1,6 +1,7 @@
 /**
  * Smoke test that both published module formats (ESM + CJS) of dist/ parse and
- * stringify identically. Run via `npm run checkBuild` (wired into `le build`).
+ * stringify identically. Run via `npm run build-check` (invoked by `le build` after
+ * `build-post` and export validation).
  * @license MIT
  */
 import assert from "node:assert/strict";
