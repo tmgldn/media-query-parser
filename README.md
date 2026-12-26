@@ -2,7 +2,7 @@
 
 # media-query-parser
 
-![npm: v3.2.0](docs/badges/badge.npm.svg) ![types: typescript](docs/badges/badge.types.svg) ![dependencies: 0](docs/badges/badge.dependencies.svg) ![size: 203kB](docs/badges/badge.size.svg)
+![npm: v3.2.0](docs/badges/badge.npm.svg) ![types: typescript](docs/badges/badge.types.svg) ![dependencies: 0](docs/badges/badge.dependencies.svg) ![size: 203.1kB](docs/badges/badge.size.svg)
 ![licence: MIT](docs/badges/badge.licence.svg) ![coverage: 100%](docs/badges/badge.coverage.svg)
 
 - **Create a JS object from a CSS media query list**
