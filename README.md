@@ -127,8 +127,8 @@ npm add media-query-parser
 
 ## Libraries that use this
 
-- [`media-query-solver`](https://github.com/tmgldn/media-query-solver) - Solve media queries (and
-  detect useless ones!)
+- [`vanilla extract`](https://github.com/vanilla-extract-css/vanilla-extract) - Zero-runtime stylesheets-in-TypeScript
+- [`media-query-evaluator`](https://github.com/tmgldn/media-query-evaluator) - Evaluates media queries
 
 ## Node versions
 
