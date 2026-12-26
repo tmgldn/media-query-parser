@@ -47,7 +47,7 @@
     "fix": "le fix",
     "build": "le build",
     "prebuild": "npm run build:cjs-compat",
-    "checkBuild": "npm run build:cjs-compat && node checkDist.mjs && npm run build:docs",
+    "checkBuild": "node checkDist.mjs && npm run build:docs",
     "prepublishOnly": "le npm-hook prepublishOnly",
     "build:cjs-compat": "tsc -p tsconfig.cjs.json && find dist/cjs -name '*.d.ts' -exec sed -i 's/\\.ts\"/\\.js\"/g' {} + && echo '{ \"type\": \"commonjs\" }' > dist/cjs/package.json",
     "build:docs": "bunx --yes typedoc@0.28.20"
