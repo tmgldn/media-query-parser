@@ -1,7 +1,7 @@
 {
   "name": "media-query-parser",
   "description": "Parse CSS media queries (spec-compliant)",
-  "version": "3.1.2",
+  "version": "3.2.0",
   "license": "MIT",
   "keywords": [
     "css",
